@@ -66,6 +66,10 @@ $Packages = @(
             'founder-marketing', 'founder-offer', 'founder-ops',
             'founder-plan', 'founder-pricing'
         )
+    },
+    @{
+        Source = 'jimliu/baoyu-skills'
+        Skills = @('baoyu-youtube-transcript')
     }
 )
 
