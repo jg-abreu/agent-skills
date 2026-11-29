@@ -16,11 +16,11 @@ Suppose an enrollment test passes locally but fails in CI. Here is how I would w
 | Capture the expected behavior | `tdd` | Use tdd to write a failing test for this case: when a student cancels, only the first person on the waitlist should get the seat. |
 | Prepare the change for review | `pr` | Use pr to draft a pull request description from this branch. Explain what caused the failure, what changed, and how I tested it. |
 
-[Explore all 63 skills and example prompts →](GUIDE.md)
+[Explore all 64 skills and example prompts →](GUIDE.md)
 
 ## Install on Windows
 
-You need PowerShell 5.1 or later, Git, and Node.js 18 or later with npm. Some individual tools have extra requirements: Python 3.8+ for the founder tools and `jq` for the web audit helper.
+You need PowerShell 5.1 or later, Git, and Node.js 18 or later with npm. Some individual tools have extra requirements: Python 3.8+ for the founder tools, `jq` for the web audit helper, and Bun (or `npx`, which fetches it) plus optionally `yt-dlp` for the YouTube transcript tool.
 
 ```powershell
 git clone https://github.com/jg-abreu/agent-skills.git
@@ -44,6 +44,7 @@ Running it again reinstalls those names from upstream. The list fixes which skil
 | [vercel-labs/skills](https://github.com/vercel-labs/skills) | Finding skills for unfamiliar tasks | 1 | MIT |
 | [blader/humanizer](https://github.com/blader/humanizer) | Editing drafts in the author's voice | 1 | MIT |
 | [jakeschincariol/founder-skill](https://github.com/Jakeschincariol/founder-skill) | Testing a business idea and planning its launch | 11 | MIT |
+| [jimliu/baoyu-skills](https://github.com/JimLiu/baoyu-skills) | Reading YouTube videos through their transcripts | 1 | MIT |
 
 ## License
 

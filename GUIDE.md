@@ -5,6 +5,7 @@ Each entry includes a task, an example prompt and the original source. In Codex,
 - [Engineering and project work](#engineering-and-project-work) (33)
 - [Interface and accessibility](#interface-and-accessibility) (12)
 - [Writing and documentation](#writing-and-documentation) (5)
+- [Reading sources](#reading-sources) (1)
 - [Skill discovery](#skill-discovery) (2)
 - [Business planning](#business-planning) (11)
 
@@ -84,6 +85,12 @@ Each entry includes a task, an example prompt and the original source. In Codex,
 | `writing-beats` · manual | Writing, step 2: arrange the material into a sequence of beats. | `/writing-beats` | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | `writing-shape` · manual | Writing, step 3: shape it into an article, paragraph by paragraph. | `/writing-shape` | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | `humanizer` | Rewrites text that sounds AI-written (dashes everywhere, forced triads, inflated claims) without changing what it says. | "humanize this README" | [blader/humanizer](https://github.com/blader/humanizer) |
+
+## Reading sources
+
+| Skill | When to use it | Example prompt | Source |
+| --- | --- | --- | --- |
+| `baoyu-youtube-transcript` | Downloads a YouTube video's transcript (manual or auto captions) with chapters and timestamps, so the agent can summarize it or answer questions about it. | "get the transcript of https://www.youtube.com/watch?v=... and summarize it" | [jimliu/baoyu-skills](https://github.com/JimLiu/baoyu-skills) |
 
 ## Skill discovery
 
