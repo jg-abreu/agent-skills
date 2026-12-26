@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Reinstalls the agent skills listed in README.md.
+    Reinstalls the agent skills listed in skills.json.
 
 .DESCRIPTION
     Runs `npx.cmd skills add` for each package: global scope, symlinked into
@@ -17,61 +17,11 @@ $ErrorActionPreference = 'Stop'
 # Codex, Gemini CLI, GitHub Copilot and other tools that follow the standard.
 $Agents = @('universal', 'claude-code')
 
-$Packages = @(
-    @{
-        Source = 'mattpocock/skills'
-        Skills = @(
-            'ask-matt', 'chief-of-staff', 'claude-handoff', 'code-review',
-            'codebase-design', 'diagnosing-bugs', 'domain-modeling',
-            'git-guardrails-claude-code', 'grill-me', 'grill-with-docs',
-            'grilling', 'handoff', 'implement', 'implement-spec',
-            'improve-codebase-architecture', 'loop-me', 'migrate-to-shoehorn',
-            'pr', 'prototype', 'research', 'retro', 'scaffold-exercises',
-            'setup-matt-pocock-skills', 'setup-pre-commit',
-            'setup-ts-deep-modules', 'tdd', 'teach', 'to-questionnaire',
-            'to-spec', 'to-tickets', 'triage', 'wait-what', 'wayfinder',
-            'wizard', 'writing-beats', 'writing-for-agents',
-            'writing-fragments', 'writing-shape'
-        )
-    },
-    @{
-        Source = 'anthropics/skills'
-        Skills = @('frontend-design', 'theme-factory', 'webapp-testing', 'web-artifacts-builder')
-    },
-    @{
-        Source = 'vercel-labs/agent-skills'
-        Skills = @('web-design-guidelines', 'vercel-react-best-practices')
-    },
-    @{
-        Source = 'addyosmani/web-quality-skills'
-        Skills = @('accessibility', 'performance', 'web-quality-audit')
-    },
-    @{
-        Source = 'emilkowalski/skills'
-        Skills = @('animate', 'find-animation-opportunities', 'review-animations')
-    },
-    @{
-        Source = 'vercel-labs/skills'
-        Skills = @('find-skills')
-    },
-    @{
-        Source = 'blader/humanizer'
-        Skills = @('humanizer')
-    },
-    @{
-        Source = 'jakeschincariol/founder-skill'
-        Skills = @(
-            'founder-board', 'founder-brand', 'founder-cfo',
-            'founder-competitors', 'founder-consumer', 'founder-launch',
-            'founder-marketing', 'founder-offer', 'founder-ops',
-            'founder-plan', 'founder-pricing'
-        )
-    },
-    @{
-        Source = 'jimliu/baoyu-skills'
-        Skills = @('baoyu-youtube-transcript')
-    }
-)
+# The list lives in skills.json, which also builds the site and the guide.
+$list = Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot 'skills.json') | ConvertFrom-Json
+$Packages = @($list.skills | Group-Object source | ForEach-Object {
+    @{ Source = $_.Name; Skills = @($_.Group | ForEach-Object { $_.name }) }
+})
 
 function Test-Requirement {
     param([string]$Command, [string]$Hint)
