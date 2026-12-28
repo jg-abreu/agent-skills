@@ -16,7 +16,7 @@ Suppose an enrollment test passes locally but fails in CI. Here is how I would w
 | Capture the expected behavior | `tdd` | Use tdd to write a failing test for this case: when a student cancels, only the first person on the waitlist should get the seat. |
 | Prepare the change for review | `pr` | Use pr to draft a pull request description from this branch. Explain what caused the failure, what changed, and how I tested it. |
 
-[Explore all 64 skills and example prompts →](GUIDE.md)
+[Explore all 84 skills and example prompts →](GUIDE.md)
 
 ## Install on Windows
 
@@ -34,17 +34,29 @@ Running it again reinstalls those names from upstream. The list fixes which skil
 
 ## Sources
 
+<!-- sources:start -->
 | Package | What I use it for | Skills | Upstream license |
 | --- | --- | ---: | --- |
-| [mattpocock/skills](https://github.com/mattpocock/skills) | Planning features, testing, reviewing changes and writing | 38 | MIT |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | Planning features, testing, reviewing changes and writing | 39 | MIT |
+| [affaan-m/ECC](https://github.com/affaan-m/ECC) | Java and Spring Boot, APIs, databases, containers and front-end patterns | 20 | MIT |
 | [anthropics/skills](https://github.com/anthropics/skills) | Designing and testing interfaces | 4 | Apache 2.0 in each selected skill |
 | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | Reviewing UI and React performance | 2 | Per skill. The React skill declares MIT |
 | [addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills) | Auditing accessibility, page speed and site quality | 3 | MIT |
-| [emilkowalski/skills](https://github.com/emilkowalski/skills) | Designing and reviewing interface motion | 3 | MIT |
+| [emilkowalski/skills](https://github.com/emilkowalski/skills) | Designing and reviewing interface motion | 2 | MIT |
 | [vercel-labs/skills](https://github.com/vercel-labs/skills) | Finding skills for unfamiliar tasks | 1 | MIT |
 | [blader/humanizer](https://github.com/blader/humanizer) | Editing drafts in the author's voice | 1 | MIT |
-| [jakeschincariol/founder-skill](https://github.com/Jakeschincariol/founder-skill) | Testing a business idea and planning its launch | 11 | MIT |
-| [jimliu/baoyu-skills](https://github.com/JimLiu/baoyu-skills) | Reading YouTube videos through their transcripts | 1 | MIT |
+| [jakeschincariol/founder-skill](https://github.com/jakeschincariol/founder-skill) | Testing a business idea and planning its launch | 11 | MIT |
+| [jimliu/baoyu-skills](https://github.com/jimliu/baoyu-skills) | Reading YouTube videos through their transcripts | 1 | MIT |
+<!-- sources:end -->
+
+## Change the list
+
+The list lives in [skills.json](skills.json). The installer reads it, and every push to `main` rebuilds the site, the guide and the table above.
+
+- **Add a skill:** an entry with `name` and `source` is enough. The description then comes from the skill's own `SKILL.md`, and `department`, `description` and `example` override the defaults.
+- **Remove a skill:** delete its entry.
+
+If a name doesn't exist in its source, the build fails and the published site stays as it was. To preview locally, run `pip install pillow`, then `python site/build.py`, and open `docs/index.html`.
 
 ## License
 
