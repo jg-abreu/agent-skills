@@ -12,8 +12,6 @@ from collections import Counter
 from html import escape
 from pathlib import Path
 
-import sprites
-
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs"
 REPO = "https://github.com/jg-abreu/agent-skills"
@@ -174,6 +172,7 @@ def page(packages, departments, skills, lang):
 
 
 def site(packages, departments, skills):
+    import sprites  # needs Pillow; sync.py only uses the functions above
     img = OUT / "img"
     shutil.rmtree(img, ignore_errors=True)
     img.mkdir(parents=True)

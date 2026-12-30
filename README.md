@@ -56,6 +56,8 @@ The list lives in [skills.json](skills.json). The installer reads it, and every 
 - **Add a skill:** an entry with `name` and `source` is enough. The description then comes from the skill's own `SKILL.md`, and `department`, `description` and `example` (Portuguese), `use` and `prompt` (English) override the defaults.
 - **Remove a skill:** delete its entry.
 
+On my machine, a Claude Code `SessionStart` hook runs [site/sync.py](site/sync.py), which adds the public skills I install with the skills CLI.
+
 If a name doesn't exist in its source, the build fails and the published site stays as it was. To preview locally, run `pip install pillow`, then `python site/build.py`, and open `docs/index.html`.
 
 ## License
