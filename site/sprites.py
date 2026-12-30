@@ -300,6 +300,14 @@ CAST = {
     "docker-patterns": ("hard", B, "crates"), "deployment-patterns": ("goggles", R, "rocket"), "software-factory": ("hard", O, "gear"),
     "react-patterns": ("propeller", B, "atom"), "typescript-patterns": ("grad", K, "typed"), "nextjs-turbopack": ("goggles", G, "gauge"),
     "perfect-docs": ("fedora", B, "docs"),
+    "planning-with-files": ("cap", G, "notes"), "last30days": ("explorer", "#D9C08A", "clock"), "systematic-debugging": ("fedora", GR, "lens"),
+    "playwright-cli": ("goggles", O, "check"), "find-docs": ("grad", R, "books"), "supabase": ("beanie", R, "db"), "deploy-to-vercel": ("top", K, "plane"),
+    "mcp-builder": ("hard", G, "plug"), "agent-browser": ("beanie", B, "compass"), "n8n-workflow-patterns": ("cap", R, "branch"),
+    "n8n-agents": ("phones", P, "agents"), "prompt-master": ("wizard", B, "wand"), "canvas-design": ("beret", R, "palette"),
+    "impeccable": ("crown", Y, "ruler"), "ui-ux-pro-max": ("goggles", G, "swatches"), "design-critique": ("top", BR, "eye"),
+    "frontend-slides": ("party", B, "board"), "copywriting": ("fedora", R, "pen"), "cro": ("band", G, "gauge"), "offers": ("party", G, "gift"),
+    "ads": ("cap", B, "megaphone"), "seo-audit": ("explorer", BR, "binoc"), "content-strategy": ("propeller", O, "tickets"),
+    "social": ("beanie", O, "video"), "marketing-psychology": ("grad", P, "question"), "call-prep": ("phones", K, "case"),
 }
 
 

@@ -9,7 +9,21 @@
     {"source": "vercel-labs/skills", "use": "Finding skills for unfamiliar tasks", "license": "MIT"},
     {"source": "blader/humanizer", "use": "Editing drafts in the author's voice", "license": "MIT"},
     {"source": "jakeschincariol/founder-skill", "use": "Testing a business idea and planning its launch", "license": "MIT", "pack": {"title": "Founder Skill", "label": "Vem no pacote Founder Skill", "cast": ["founder-board", "founder-cfo", "founder-launch"], "description": "testam uma ideia de negócio, do primeiro voto até o plano pronto.", "note": "Algumas ferramentas precisam do Python 3.8 ou mais novo.", "en": {"title": "Founder Skill", "label": "Part of the Founder Skill pack", "description": "test a business idea, from the first vote to the finished plan.", "note": "Some tools need Python 3.8 or newer."}}},
-    {"source": "jimliu/baoyu-skills", "use": "Reading YouTube videos through their transcripts", "license": "MIT"}
+    {"source": "jimliu/baoyu-skills", "use": "Reading YouTube videos through their transcripts", "license": "MIT"},
+    {"source": "coreyhaines31/marketingskills", "use": "Marketing pages, ads, SEO, offers and social posts", "license": "MIT", "pack": {"title": "Pacote de marketing", "label": "Vem no pacote de marketing", "cast": ["ads", "copywriting", "social"], "description": "anúncios, textos, SEO, oferta, conversão e redes sociais.", "note": "O repositório tem outras; esse comando instala só as que eu uso.", "en": {"title": "Marketing pack", "label": "Part of the marketing pack", "description": "ads, copy, SEO, offers, conversion and social media.", "note": "The repository has more; this command installs only the ones I use."}}},
+    {"source": "anthropics/knowledge-work-plugins", "use": "Design critique and call preparation", "license": "Apache 2.0"},
+    {"source": "czlonkowski/n8n-skills", "use": "Designing n8n workflows and agents", "license": "MIT"},
+    {"source": "vercel-labs/agent-browser", "use": "Driving a browser from the terminal", "license": "Apache 2.0"},
+    {"source": "microsoft/playwright-cli", "use": "Browser automation and Playwright tests", "license": "Apache 2.0"},
+    {"source": "upstash/context7", "use": "Reading current library docs", "license": "MIT"},
+    {"source": "obra/superpowers", "use": "Debugging step by step", "license": "MIT"},
+    {"source": "supabase/agent-skills", "use": "Working with Supabase", "license": "MIT"},
+    {"source": "OthmanAdi/planning-with-files", "use": "Keeping long plans on disk", "license": "MIT"},
+    {"source": "nidhinjs/prompt-master", "use": "Writing prompts for other AI tools", "license": "MIT"},
+    {"source": "mvanhorn/last30days-skill", "use": "Researching what is recent", "license": "MIT"},
+    {"source": "nextlevelbuilder/ui-ux-pro-max-skill", "use": "Choosing styles, palettes and type", "license": "MIT"},
+    {"source": "zarazhangrui/frontend-slides", "use": "HTML presentations", "license": "MIT"},
+    {"source": "pbakaus/impeccable", "use": "Designing and auditing front ends", "license": "Apache 2.0"}
   ],
   "departments": [
     {"name": "Planos", "title": "Planejamento & Escopo", "lead": "Da ideia solta até a lista de tarefas pronta pra começar.", "guide": "Engineering and project work", "en": {"name": "Plans", "title": "Planning & Scope", "lead": "From a loose idea to a task list you can start on."}},
@@ -19,6 +33,7 @@
     {"name": "Agentes", "title": "Agentes & Rotina", "lead": "Coordenar agentes, passar o bastão e achar a skill certa.", "guide": "Engineering and project work", "en": {"name": "Agents", "title": "Agents & Routine", "lead": "Coordinate agents, hand work over and find the right skill."}},
     {"name": "Telas", "title": "Telas & Movimento", "lead": "Interface bonita, rápida e que todo mundo consegue usar.", "guide": "Interface and accessibility", "en": {"name": "Interfaces", "title": "Interfaces & Motion", "lead": "Interfaces that look good, load fast and work for everyone."}},
     {"name": "Escrita", "title": "Escrita & Estudo", "lead": "Escrever um texto seu e entender o que está aprendendo.", "guide": "Writing and documentation", "en": {"name": "Writing", "title": "Writing & Study", "lead": "Write in your own voice and understand what you are learning."}},
+    {"name": "Marketing", "title": "Marketing & Vendas", "lead": "Atrair gente, explicar bem a oferta e preparar a conversa de venda.", "guide": "Marketing and sales", "en": {"name": "Marketing", "title": "Marketing & Sales", "lead": "Bring people in, explain the offer well and prepare the sales call."}},
     {"name": "Negócio", "title": "Negócio & Lançamento", "lead": "A ideia passa por votação, conta e teste antes de gastar dinheiro.", "guide": "Business planning", "en": {"name": "Business", "title": "Business & Launch", "lead": "Vote on the idea, run the numbers and test it before spending money."}}
   ],
   "skills": [
@@ -129,6 +144,26 @@
       "prompt": "\"prototype the cart states\""
     },
     {
+      "name": "planning-with-files",
+      "source": "OthmanAdi/planning-with-files",
+      "department": "Planos",
+      "title": "Planning with Files",
+      "description": "Guarda o plano, as descobertas e o progresso em arquivos, pra não perder o fio.",
+      "example": "Planeja essa migração com arquivos",
+      "use": "Keeps the plan, findings and progress on disk during long work.",
+      "prompt": "plan this migration with files"
+    },
+    {
+      "name": "last30days",
+      "source": "mvanhorn/last30days-skill",
+      "department": "Planos",
+      "title": "Last 30 Days",
+      "description": "Pesquisa o que saiu sobre um assunto nos últimos 30 dias.",
+      "example": "/last30days ferramentas de vídeo com IA",
+      "use": "Researches what people said about a topic in the last 30 days.",
+      "prompt": "`/last30days AI video tools`"
+    },
+    {
       "name": "implement",
       "source": "mattpocock/skills",
       "department": "Código",
@@ -221,6 +256,36 @@
       "example": "Escreve um teste E2E do checkout",
       "use": "Playwright tests: page objects, configuration, CI and flaky tests.",
       "prompt": "write an E2E test for the checkout"
+    },
+    {
+      "name": "systematic-debugging",
+      "source": "obra/superpowers",
+      "department": "Código",
+      "title": "Systematic Debugging",
+      "description": "Investiga a causa do erro antes de propor qualquer correção.",
+      "example": "Esse teste quebrou, investiga antes de mexer",
+      "use": "Finds the cause of a bug or test failure before proposing a fix.",
+      "prompt": "this test broke, investigate before changing anything"
+    },
+    {
+      "name": "playwright-cli",
+      "source": "microsoft/playwright-cli",
+      "department": "Código",
+      "title": "Playwright CLI",
+      "description": "Controla o navegador e trabalha com testes do Playwright pelo terminal.",
+      "example": "Abre a página e testa o formulário",
+      "use": "Drives a browser and works with Playwright tests from the terminal.",
+      "prompt": "open the page and test the form"
+    },
+    {
+      "name": "find-docs",
+      "source": "upstash/context7",
+      "department": "Código",
+      "title": "Find Docs",
+      "description": "Busca a documentação atual de bibliotecas, frameworks e ferramentas.",
+      "example": "Como configura o cache no Next.js 16?",
+      "use": "Fetches current docs and examples for libraries, frameworks and tools.",
+      "prompt": "how do I configure caching in Next.js 16?"
     },
     {
       "name": "springboot-patterns",
@@ -353,6 +418,16 @@
       "prompt": "cache the product list"
     },
     {
+      "name": "supabase",
+      "source": "supabase/agent-skills",
+      "department": "Back-end",
+      "title": "Supabase",
+      "description": "Banco, login, armazenamento e funções no Supabase, do jeito recomendado.",
+      "example": "Cria a tabela de pedidos no Supabase",
+      "use": "Supabase database, auth, storage and edge functions.",
+      "prompt": "create the orders table in Supabase"
+    },
+    {
       "name": "code-review",
       "source": "mattpocock/skills",
       "department": "Revisão",
@@ -433,6 +508,16 @@
       "example": "Confere se a API está pronta pra produção",
       "use": "CI/CD pipelines, health checks, rollback and production readiness.",
       "prompt": "check whether the API is ready for production"
+    },
+    {
+      "name": "deploy-to-vercel",
+      "source": "vercel-labs/agent-skills",
+      "department": "Revisão",
+      "title": "Deploy to Vercel",
+      "description": "Publica o projeto na Vercel e devolve o link.",
+      "example": "Publica e me passa o link",
+      "use": "Deploys a project to Vercel and returns the link.",
+      "prompt": "deploy this and give me the link"
     },
     {
       "name": "setup-matt-pocock-skills",
@@ -532,6 +617,56 @@
       "manual": true,
       "use": "Shared language for designing a software factory: the tasks agents run and the services they plug into.",
       "prompt": "`/software-factory`"
+    },
+    {
+      "name": "mcp-builder",
+      "source": "anthropics/skills",
+      "department": "Agentes",
+      "title": "MCP Builder",
+      "description": "Ajuda a criar um servidor MCP que liga o Claude a outro serviço.",
+      "example": "Cria um MCP pra API da biblioteca",
+      "use": "Guides you through building an MCP server for an external service.",
+      "prompt": "build an MCP server for the library API"
+    },
+    {
+      "name": "agent-browser",
+      "source": "vercel-labs/agent-browser",
+      "department": "Agentes",
+      "title": "Agent Browser",
+      "description": "Navega, clica, preenche formulário e tira print de sites pelo terminal.",
+      "example": "Entra no site e tira um print do menu",
+      "use": "Browses sites, clicks, fills forms and takes screenshots from the terminal.",
+      "prompt": "open the site and screenshot the menu"
+    },
+    {
+      "name": "n8n-workflow-patterns",
+      "source": "czlonkowski/n8n-skills",
+      "department": "Agentes",
+      "title": "n8n Workflows",
+      "description": "Modelos de fluxo pro n8n: webhook, API, banco, IA e tarefa agendada.",
+      "example": "Monta um fluxo que recebe o formulário",
+      "use": "n8n workflow patterns: webhooks, APIs, databases, AI and schedules.",
+      "prompt": "build a workflow that receives the form"
+    },
+    {
+      "name": "n8n-agents",
+      "source": "czlonkowski/n8n-skills",
+      "department": "Agentes",
+      "title": "n8n Agents",
+      "description": "Desenha agentes de IA no n8n, com ferramentas e memória.",
+      "example": "Cria um agente no n8n que responde dúvidas",
+      "use": "Designs AI agents in n8n, with tools and memory.",
+      "prompt": "create an n8n agent that answers questions"
+    },
+    {
+      "name": "prompt-master",
+      "source": "nidhinjs/prompt-master",
+      "department": "Agentes",
+      "title": "Prompt Master",
+      "description": "Escreve ou melhora o prompt pra outra ferramenta de IA.",
+      "example": "Melhora esse prompt pro Midjourney",
+      "use": "Writes or improves a prompt for a specific AI tool.",
+      "prompt": "improve this prompt for Midjourney"
     },
     {
       "name": "frontend-design",
@@ -674,6 +809,56 @@
       "prompt": "the dev server takes too long to start"
     },
     {
+      "name": "canvas-design",
+      "source": "anthropics/skills",
+      "department": "Telas",
+      "title": "Canvas Design",
+      "description": "Cria pôster e arte original em PNG ou PDF.",
+      "example": "Faz um pôster pro evento da faculdade",
+      "use": "Creates original posters and art as PNG or PDF.",
+      "prompt": "make a poster for the university event"
+    },
+    {
+      "name": "impeccable",
+      "source": "pbakaus/impeccable",
+      "department": "Telas",
+      "title": "Impeccable",
+      "description": "Desenha, critica e dá acabamento em sites e telas de app.",
+      "example": "/impeccable critica a página inicial",
+      "use": "Designs, critiques, audits and polishes websites and app screens.",
+      "prompt": "`/impeccable critique the home page`"
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "department": "Telas",
+      "title": "UI/UX Pro Max",
+      "description": "Sugere estilo, paleta e fontes pro tipo de produto que você vai criar.",
+      "example": "Sugere um visual pra um app de estudos",
+      "use": "Suggests styles, palettes and fonts for the kind of product you are building.",
+      "prompt": "suggest a look for a study app"
+    },
+    {
+      "name": "design-critique",
+      "source": "anthropics/knowledge-work-plugins",
+      "department": "Telas",
+      "title": "Design Critique",
+      "description": "Dá um retorno organizado sobre uso, hierarquia e consistência da tela.",
+      "example": "O que você acha dessa tela?",
+      "use": "Structured feedback on usability, hierarchy and consistency.",
+      "prompt": "what do you think of this screen?"
+    },
+    {
+      "name": "frontend-slides",
+      "source": "zarazhangrui/frontend-slides",
+      "department": "Telas",
+      "title": "Frontend Slides",
+      "description": "Cria apresentação animada em HTML ou converte um PowerPoint.",
+      "example": "Faz os slides do meu seminário",
+      "use": "Builds animated HTML presentations or converts a PowerPoint.",
+      "prompt": "make the slides for my seminar"
+    },
+    {
       "name": "writing-fragments",
       "source": "mattpocock/skills",
       "department": "Escrita",
@@ -781,6 +966,96 @@
       "example": "Revisa a documentação da biblioteca",
       "use": "The target state for a library's docs site, with every code example checked against the source.",
       "prompt": "audit the docs of this library"
+    },
+    {
+      "name": "copywriting",
+      "source": "coreyhaines31/marketingskills",
+      "department": "Marketing",
+      "title": "Copywriting",
+      "description": "Escreve ou reescreve o texto de página inicial, de venda e de preços.",
+      "example": "Reescreve o título da página inicial",
+      "use": "Writes or rewrites homepage, landing and pricing copy.",
+      "prompt": "rewrite the homepage headline"
+    },
+    {
+      "name": "cro",
+      "source": "coreyhaines31/marketingskills",
+      "department": "Marketing",
+      "title": "CRO",
+      "description": "Descobre por que a página não converte e o que mudar primeiro.",
+      "example": "Por que ninguém preenche esse formulário?",
+      "use": "Finds why a page or form doesn't convert and what to change first.",
+      "prompt": "why does nobody fill in this form?"
+    },
+    {
+      "name": "offers",
+      "source": "coreyhaines31/marketingskills",
+      "department": "Marketing",
+      "title": "Offers",
+      "description": "Melhora a oferta: o que incluir, garantia, bônus e parcelamento.",
+      "example": "Melhora a oferta do meu site pra restaurantes",
+      "use": "Improves the offer: contents, guarantee, bonuses and payment plans.",
+      "prompt": "improve my website offer for restaurants"
+    },
+    {
+      "name": "ads",
+      "source": "coreyhaines31/marketingskills",
+      "department": "Marketing",
+      "title": "Ads",
+      "description": "Planeja e corrige anúncios no Google, no Meta e no LinkedIn.",
+      "example": "Vale a pena anunciar com 300 reais por mês?",
+      "use": "Plans and fixes paid ads on Google, Meta and LinkedIn.",
+      "prompt": "are ads worth it with a small monthly budget?"
+    },
+    {
+      "name": "seo-audit",
+      "source": "coreyhaines31/marketingskills",
+      "department": "Marketing",
+      "title": "SEO Audit",
+      "description": "Encontra o que impede a página de aparecer no Google.",
+      "example": "Por que meu site não aparece no Google?",
+      "use": "Finds what keeps a page from ranking.",
+      "prompt": "why doesn't my site show up on Google?"
+    },
+    {
+      "name": "content-strategy",
+      "source": "coreyhaines31/marketingskills",
+      "department": "Marketing",
+      "title": "Content Strategy",
+      "description": "Decide sobre o que escrever e em que ordem publicar.",
+      "example": "Monta um calendário de posts pra janeiro",
+      "use": "Decides what to write about and in what order.",
+      "prompt": "plan my posts for January"
+    },
+    {
+      "name": "social",
+      "source": "coreyhaines31/marketingskills",
+      "department": "Marketing",
+      "title": "Social",
+      "description": "Cria posts, carrosséis e roteiros curtos pra cada rede.",
+      "example": "Faz um post pro LinkedIn sobre esse projeto",
+      "use": "Posts, carousels and short video scripts for each network.",
+      "prompt": "write a LinkedIn post about this project"
+    },
+    {
+      "name": "marketing-psychology",
+      "source": "coreyhaines31/marketingskills",
+      "department": "Marketing",
+      "title": "Marketing Psychology",
+      "description": "Explica como as pessoas decidem comprar e o que é honesto usar.",
+      "example": "Essa escassez é honesta?",
+      "use": "How people decide to buy, and which tactics are honest.",
+      "prompt": "is this scarcity honest?"
+    },
+    {
+      "name": "call-prep",
+      "source": "anthropics/knowledge-work-plugins",
+      "department": "Marketing",
+      "title": "Call Prep",
+      "description": "Prepara você pra uma reunião: quem vai, o histórico e o que perguntar.",
+      "example": "Me prepara pra reunião com o dono da padaria",
+      "use": "Pre-call brief: attendees, history and questions to ask.",
+      "prompt": "prep me for the meeting with the bakery owner"
     },
     {
       "name": "founder-board",
