@@ -7,7 +7,7 @@ Each entry includes a task, an example prompt and the original source. In Codex,
 - [Back-end and data](#back-end-and-data) (12)
 - [Interface and accessibility](#interface-and-accessibility) (11)
 - [Writing and documentation](#writing-and-documentation) (6)
-- [Marketing and sales](#marketing-and-sales) (7)
+- [Marketing and content](#marketing-and-content) (7)
 - [Business planning](#business-planning) (11)
 - [Skill discovery](#skill-discovery) (2)
 - [Reading sources](#reading-sources) (1)
@@ -117,7 +117,7 @@ Each entry includes a task, an example prompt and the original source. In Codex,
 | `writing-for-agents` | How to write skills, `AGENTS.md` and `CLAUDE.md` that agents follow. | "review this AGENTS.md" | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | `perfect-docs` | The target state for a library's docs site, with every code example checked against the source. | audit the docs of this library | [mattpocock/skills](https://github.com/mattpocock/skills) |
 
-## Marketing and sales
+## Marketing and content
 
 | Skill | When to use it | Example prompt | Source |
 | --- | --- | --- | --- |

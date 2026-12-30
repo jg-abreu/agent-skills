@@ -38,16 +38,16 @@ Running it again reinstalls those names from upstream. The list fixes which skil
 | Package | What I use it for | Skills | Upstream license |
 | --- | --- | ---: | --- |
 | [mattpocock/skills](https://github.com/mattpocock/skills) | Planning features, testing, reviewing changes and writing | 39 | MIT |
-| [affaan-m/ECC](https://github.com/affaan-m/ECC) | Java and Spring Boot, APIs, databases, containers and front-end patterns | 16 | MIT |
-| [anthropics/skills](https://github.com/anthropics/skills) | Designing and testing interfaces | 2 | Apache 2.0 in each selected skill |
-| [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | Reviewing UI and React performance | 1 | Per skill. The React skill declares MIT |
+| [affaan-m/ECC](https://github.com/affaan-m/ECC) | Java and Spring Boot, APIs, databases, containers and TypeScript | 16 | MIT |
+| [anthropics/skills](https://github.com/anthropics/skills) | Posters and MCP servers | 2 | Apache 2.0 in each selected skill |
+| [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | React and Next.js performance | 1 | Per skill. The React skill declares MIT |
 | [addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills) | Auditing accessibility, page speed and site quality | 3 | MIT |
 | [emilkowalski/skills](https://github.com/emilkowalski/skills) | Designing and reviewing interface motion | 2 | MIT |
 | [vercel-labs/skills](https://github.com/vercel-labs/skills) | Finding skills for unfamiliar tasks | 1 | MIT |
 | [blader/humanizer](https://github.com/blader/humanizer) | Editing drafts in the author's voice | 1 | MIT |
 | [jakeschincariol/founder-skill](https://github.com/jakeschincariol/founder-skill) | Testing a business idea and planning its launch | 11 | MIT |
 | [jimliu/baoyu-skills](https://github.com/jimliu/baoyu-skills) | Reading YouTube videos through their transcripts | 1 | MIT |
-| [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | Marketing pages, ads, SEO, offers and social posts | 7 | MIT |
+| [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | Marketing pages, ads, SEO and social posts | 7 | MIT |
 | [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli) | Browser automation and Playwright tests | 1 | Apache 2.0 |
 | [upstash/context7](https://github.com/upstash/context7) | Reading current library docs | 1 | MIT |
 | [supabase/agent-skills](https://github.com/supabase/agent-skills) | Working with Supabase | 1 | MIT |
