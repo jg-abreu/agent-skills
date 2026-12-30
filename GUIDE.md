@@ -3,11 +3,11 @@
 Each entry includes a task, an example prompt and the original source. In Codex, name the skill in your request. In Claude Code, use `/skill-name` followed by your request. Entries marked **manual** show the slash command.
 
 <!-- index:start -->
-- [Engineering and project work](#engineering-and-project-work) (48)
-- [Back-end and data](#back-end-and-data) (14)
-- [Interface and accessibility](#interface-and-accessibility) (19)
+- [Engineering and project work](#engineering-and-project-work) (42)
+- [Back-end and data](#back-end-and-data) (12)
+- [Interface and accessibility](#interface-and-accessibility) (11)
 - [Writing and documentation](#writing-and-documentation) (6)
-- [Marketing and sales](#marketing-and-sales) (9)
+- [Marketing and sales](#marketing-and-sales) (7)
 - [Business planning](#business-planning) (11)
 - [Skill discovery](#skill-discovery) (2)
 - [Reading sources](#reading-sources) (1)
@@ -40,7 +40,6 @@ Each entry includes a task, an example prompt and the original source. In Codex,
 | `research` | Researches a question in primary sources and saves the findings as Markdown in the repo. | "research Paddle's Pix support" | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | `domain-modeling` | Keeps the project's glossary and ADRs: terms, definitions, decisions. | "add 'Material' to the glossary" | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | `prototype` | A throwaway prototype to answer one design question (a state model or a UI). | "prototype the cart states" | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| `planning-with-files` | Keeps the plan, findings and progress on disk during long work. | plan this migration with files | [OthmanAdi/planning-with-files](https://github.com/OthmanAdi/planning-with-files) |
 | `last30days` | Researches what people said about a topic in the last 30 days. | `/last30days AI video tools` | [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) |
 | `implement` · manual | Implements a piece of work from a spec or tickets. | `/implement #12` | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | `implement-spec` · manual | Implements the output of `/to-spec` + `/to-tickets`. | `/implement-spec` | [mattpocock/skills](https://github.com/mattpocock/skills) |
@@ -51,7 +50,6 @@ Each entry includes a task, an example prompt and the original source. In Codex,
 | `migrate-to-shoehorn` | Replaces `as` assertions in TypeScript tests with `@total-typescript/shoehorn`. | "migrate these tests to shoehorn" | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | `setup-ts-deep-modules` · manual | Adds dependency-cruiser so each TypeScript package is only reachable through its entry files. | `/setup-ts-deep-modules` | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | `e2e-testing` | Playwright tests: page objects, configuration, CI and flaky tests. | write an E2E test for the checkout | [affaan-m/ECC](https://github.com/affaan-m/ECC) |
-| `systematic-debugging` | Finds the cause of a bug or test failure before proposing a fix. | this test broke, investigate before changing anything | [obra/superpowers](https://github.com/obra/superpowers) |
 | `playwright-cli` | Drives a browser and works with Playwright tests from the terminal. | open the page and test the form | [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli) |
 | `find-docs` | Fetches current docs and examples for libraries, frameworks and tools. | how do I configure caching in Next.js 16? | [upstash/context7](https://github.com/upstash/context7) |
 | `code-review` | Reviews changes since a commit or branch on two axes: the repo's standards and what the issue asked for. | `/code-review since main` | [mattpocock/skills](https://github.com/mattpocock/skills) |
@@ -62,7 +60,6 @@ Each entry includes a task, an example prompt and the original source. In Codex,
 | `git-workflow` | Branching, commit conventions, merge versus rebase and conflict resolution. | tidy my commits before the PR | [affaan-m/ECC](https://github.com/affaan-m/ECC) |
 | `docker-patterns` | Dockerfiles and Compose: security, networking, volumes and multiple services. | write a Compose file for the API and Postgres | [affaan-m/ECC](https://github.com/affaan-m/ECC) |
 | `deployment-patterns` | CI/CD pipelines, health checks, rollback and production readiness. | check whether the API is ready for production | [affaan-m/ECC](https://github.com/affaan-m/ECC) |
-| `deploy-to-vercel` | Deploys a project to Vercel and returns the link. | deploy this and give me the link | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) |
 | `setup-matt-pocock-skills` · manual | One-time setup per repo: issue tracker, triage labels and where domain docs live. Run it before the other engineering skills. | `/setup-matt-pocock-skills` | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | `ea` · manual | An executive assistant: hand it any task and it remembers what it learns. | `/ea migrate the tests to Vitest` | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | `handoff` · manual | Compacts the conversation into a handoff document for the next agent. | `/handoff` | [mattpocock/skills](https://github.com/mattpocock/skills) |
@@ -71,9 +68,6 @@ Each entry includes a task, an example prompt and the original source. In Codex,
 | `wizard` | Generates an interactive bash script that walks a human through steps only they can do (logins, dashboards, secrets). | "make a wizard to set up the Cloudflare secrets" | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | `software-factory` · manual | Shared language for designing a software factory: the tasks agents run and the services they plug into. | `/software-factory` | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | `mcp-builder` | Guides you through building an MCP server for an external service. | build an MCP server for the library API | [anthropics/skills](https://github.com/anthropics/skills) |
-| `agent-browser` | Browses sites, clicks, fills forms and takes screenshots from the terminal. | open the site and screenshot the menu | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) |
-| `n8n-workflow-patterns` | n8n workflow patterns: webhooks, APIs, databases, AI and schedules. | build a workflow that receives the form | [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) |
-| `n8n-agents` | Designs AI agents in n8n, with tools and memory. | create an n8n agent that answers questions | [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) |
 | `prompt-master` | Writes or improves a prompt for a specific AI tool. | improve this prompt for Midjourney | [nidhinjs/prompt-master](https://github.com/nidhinjs/prompt-master) |
 | `teach` · manual | Teaches a concept inside the current workspace. | `/teach React Server Components` | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | `wait-what` · manual | "That didn't land": makes the agent explain its last message again, differently. | `/wait-what` | [mattpocock/skills](https://github.com/mattpocock/skills) |
@@ -90,9 +84,7 @@ Each entry includes a task, an example prompt and the original source. In Codex,
 | `jpa-patterns` | JPA and Hibernate: entities, relationships, transactions, pagination and N+1 queries. | find the N+1 query in the orders list | [affaan-m/ECC](https://github.com/affaan-m/ECC) |
 | `java-coding-standards` | Java conventions for Spring Boot and Quarkus: naming, immutability, Optional, streams and exceptions. | review this class against the Java standards | [affaan-m/ECC](https://github.com/affaan-m/ECC) |
 | `api-design` | REST design: resource names, status codes, pagination, errors, versioning and rate limits. | design the cart endpoints | [affaan-m/ECC](https://github.com/affaan-m/ECC) |
-| `backend-patterns` | Server-side patterns for Node.js, Express and Next.js API routes. | review this Next.js API route | [affaan-m/ECC](https://github.com/affaan-m/ECC) |
 | `hexagonal-architecture` | Ports and Adapters in Java, Kotlin, TypeScript and Go, when domain logic is mixed with I/O. | move the discount rule out of the controller | [affaan-m/ECC](https://github.com/affaan-m/ECC) |
-| `error-handling` | Typed errors, retries, circuit breakers and user-facing messages in TypeScript, Python and Go. | design the error types for the checkout | [affaan-m/ECC](https://github.com/affaan-m/ECC) |
 | `postgres-patterns` | PostgreSQL schemas, indexes, security and slow queries. | why is this query slow? | [affaan-m/ECC](https://github.com/affaan-m/ECC) |
 | `database-migrations` | Safe schema changes: zero-downtime renames, concurrent indexes and batched backfills. | rename this column with no downtime | [affaan-m/ECC](https://github.com/affaan-m/ECC) |
 | `redis-patterns` | Redis for caching, distributed locks, rate limiting and pub/sub. | cache the product list | [affaan-m/ECC](https://github.com/affaan-m/ECC) |
@@ -102,24 +94,16 @@ Each entry includes a task, an example prompt and the original source. In Codex,
 
 | Skill | When to use it | Example prompt | Source |
 | --- | --- | --- | --- |
-| `frontend-design` | Picks a visual direction (type, colour, layout) that doesn't look like a template. In a project with its own theme, name the theme file in the request. | "design the home page following docs/theme.md" | [anthropics/skills](https://github.com/anthropics/skills) |
-| `theme-factory` | Applies one of 10 preset themes, or a new one, to slides, docs or landing pages. Not for projects that already have a theme. | "apply a theme to this deck" | [anthropics/skills](https://github.com/anthropics/skills) |
-| `web-artifacts-builder` | Builds larger claude.ai artifacts with React, Tailwind and shadcn/ui. | "build a budget tracker artifact" | [anthropics/skills](https://github.com/anthropics/skills) |
-| `webapp-testing` | Drives a local app with Playwright: clicks, screenshots, browser logs. | "open localhost:3000 and test the checkout" | [anthropics/skills](https://github.com/anthropics/skills) |
-| `web-design-guidelines` | Reviews UI code against Vercel's Web Interface Guidelines (focus, forms, touch, typography, i18n, hover) and lists findings as `file:line`. Reads code only; changes nothing. | `/web-design-guidelines src/components/Header.tsx` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) |
 | `vercel-react-best-practices` | 70 React and Next.js performance rules (waterfalls, bundle size, server components, re-renders). Loads on its own when writing React. | "review the product page for performance" | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) |
 | `accessibility` | WCAG 2.2 audit: alt text, contrast, headings, ARIA, keyboard, screen readers. Measures the live page when it is running. | `/accessibility audit the home page` | [addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills) |
 | `web-quality-audit` | Lighthouse-style audit of performance, accessibility, SEO and best practices, measured on the running page. Best before a launch. | `/web-quality-audit http://localhost:3000 on mobile` | [addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills) |
 | `performance` | Loading speed: images, fonts, cache, render-blocking JS, LCP, INP and CLS. Also used by `web-quality-audit`. | "the store page loads slowly on mobile" | [addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills) |
 | `emil-design-eng` | Builds an animation or interface detail in the order that makes it feel right: whether to animate at all, property, curve, duration, interruption and exit. Writes the code. | `/emil-design-eng mobile menu sliding up, CSS only, with prefers-reduced-motion` | [emilkowalski/skills](https://github.com/emilkowalski/skills) |
 | `improve-animations` | Reviews, audits and fixes existing motion, and finds where motion would help or should go. | `/improve-animations review src/components/Menu.tsx` | [emilkowalski/skills](https://github.com/emilkowalski/skills) |
-| `react-patterns` | React 18 and 19: hooks, server and client components, Suspense, forms and data fetching. | review the hooks in this component | [affaan-m/ECC](https://github.com/affaan-m/ECC) |
 | `typescript-patterns` | Strict TypeScript: type design, narrowing, generics, async code and module boundaries. | remove the any types from this file | [affaan-m/ECC](https://github.com/affaan-m/ECC) |
-| `nextjs-turbopack` | Next.js 16+ and Turbopack: slow dev startup, hot reload and bundler choices. | the dev server takes too long to start | [affaan-m/ECC](https://github.com/affaan-m/ECC) |
 | `canvas-design` | Creates original posters and art as PNG or PDF. | make a poster for the university event | [anthropics/skills](https://github.com/anthropics/skills) |
 | `impeccable` | Designs, critiques, audits and polishes websites and app screens. | `/impeccable critique the home page` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) |
 | `ui-ux-pro-max` | Suggests styles, palettes and fonts for the kind of product you are building. | suggest a look for a study app | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |
-| `design-critique` | Structured feedback on usability, hierarchy and consistency. | what do you think of this screen? | [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) |
 | `frontend-slides` | Builds animated HTML presentations or converts a PowerPoint. | make the slides for my seminar | [zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-slides) |
 
 ## Writing and documentation
@@ -139,13 +123,11 @@ Each entry includes a task, an example prompt and the original source. In Codex,
 | --- | --- | --- | --- |
 | `copywriting` | Writes or rewrites homepage, landing and pricing copy. | rewrite the homepage headline | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |
 | `cro` | Finds why a page or form doesn't convert and what to change first. | why does nobody fill in this form? | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |
-| `offers` | Improves the offer: contents, guarantee, bonuses and payment plans. | improve my website offer for restaurants | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |
 | `ads` | Plans and fixes paid ads on Google, Meta and LinkedIn. | are ads worth it with a small monthly budget? | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |
 | `seo-audit` | Finds what keeps a page from ranking. | why doesn't my site show up on Google? | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |
 | `content-strategy` | Decides what to write about and in what order. | plan my posts for January | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |
 | `social` | Posts, carousels and short video scripts for each network. | write a LinkedIn post about this project | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |
 | `marketing-psychology` | How people decide to buy, and which tactics are honest. | is this scarcity honest? | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |
-| `call-prep` | Pre-call brief: attendees, history and questions to ask. | prep me for the meeting with the bakery owner | [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) |
 
 ## Business planning
 

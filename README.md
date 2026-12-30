@@ -16,7 +16,7 @@ Suppose an enrollment test passes locally but fails in CI. Here is how I would w
 | Capture the expected behavior | `tdd` | Use tdd to write a failing test for this case: when a student cancels, only the first person on the waitlist should get the seat. |
 | Prepare the change for review | `pr` | Use pr to draft a pull request description from this branch. Explain what caused the failure, what changed, and how I tested it. |
 
-[Explore all 110 skills and example prompts →](GUIDE.md)
+[Explore all 92 skills and example prompts →](GUIDE.md)
 
 ## Install on Windows
 
@@ -38,24 +38,19 @@ Running it again reinstalls those names from upstream. The list fixes which skil
 | Package | What I use it for | Skills | Upstream license |
 | --- | --- | ---: | --- |
 | [mattpocock/skills](https://github.com/mattpocock/skills) | Planning features, testing, reviewing changes and writing | 39 | MIT |
-| [affaan-m/ECC](https://github.com/affaan-m/ECC) | Java and Spring Boot, APIs, databases, containers and front-end patterns | 20 | MIT |
-| [anthropics/skills](https://github.com/anthropics/skills) | Designing and testing interfaces | 6 | Apache 2.0 in each selected skill |
-| [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | Reviewing UI and React performance | 3 | Per skill. The React skill declares MIT |
+| [affaan-m/ECC](https://github.com/affaan-m/ECC) | Java and Spring Boot, APIs, databases, containers and front-end patterns | 16 | MIT |
+| [anthropics/skills](https://github.com/anthropics/skills) | Designing and testing interfaces | 2 | Apache 2.0 in each selected skill |
+| [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | Reviewing UI and React performance | 1 | Per skill. The React skill declares MIT |
 | [addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills) | Auditing accessibility, page speed and site quality | 3 | MIT |
 | [emilkowalski/skills](https://github.com/emilkowalski/skills) | Designing and reviewing interface motion | 2 | MIT |
 | [vercel-labs/skills](https://github.com/vercel-labs/skills) | Finding skills for unfamiliar tasks | 1 | MIT |
 | [blader/humanizer](https://github.com/blader/humanizer) | Editing drafts in the author's voice | 1 | MIT |
 | [jakeschincariol/founder-skill](https://github.com/jakeschincariol/founder-skill) | Testing a business idea and planning its launch | 11 | MIT |
 | [jimliu/baoyu-skills](https://github.com/jimliu/baoyu-skills) | Reading YouTube videos through their transcripts | 1 | MIT |
-| [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | Marketing pages, ads, SEO, offers and social posts | 8 | MIT |
-| [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) | Design critique and call preparation | 2 | Apache 2.0 |
-| [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) | Designing n8n workflows and agents | 2 | MIT |
-| [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) | Driving a browser from the terminal | 1 | Apache 2.0 |
+| [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | Marketing pages, ads, SEO, offers and social posts | 7 | MIT |
 | [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli) | Browser automation and Playwright tests | 1 | Apache 2.0 |
 | [upstash/context7](https://github.com/upstash/context7) | Reading current library docs | 1 | MIT |
-| [obra/superpowers](https://github.com/obra/superpowers) | Debugging step by step | 1 | MIT |
 | [supabase/agent-skills](https://github.com/supabase/agent-skills) | Working with Supabase | 1 | MIT |
-| [OthmanAdi/planning-with-files](https://github.com/OthmanAdi/planning-with-files) | Keeping long plans on disk | 1 | MIT |
 | [nidhinjs/prompt-master](https://github.com/nidhinjs/prompt-master) | Writing prompts for other AI tools | 1 | MIT |
 | [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) | Researching what is recent | 1 | MIT |
 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Choosing styles, palettes and type | 1 | MIT |
