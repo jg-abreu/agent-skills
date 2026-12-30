@@ -17,8 +17,10 @@ import sprites
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs"
 REPO = "https://github.com/jg-abreu/agent-skills"
-NUMBERS = "zero uma duas três quatro cinco seis sete oito nove dez onze doze".split()
-OTHER = {"name": "Outras", "title": "Outras & Novas", "lead": "Skills que acabaram de entrar no repositório.", "guide": "Other skills"}
+SITE = "https://skills.joaoabreu.dev"
+TEXT = json.loads((ROOT / "site" / "text.json").read_text(encoding="utf-8"))
+OTHER = {"name": "Outras", "title": "Outras & Novas", "lead": "Skills que acabaram de entrar no repositório.", "guide": "Other skills",
+         "en": {"name": "Other", "title": "Other & New", "lead": "Skills that just joined the repository."}}
 
 
 def upstream(source, name):
@@ -77,8 +79,8 @@ def mark(text):
             '<path d="M5 18C120 5 285 4 395 12C280 10 130 13 5 18Z"/></svg></span>')
 
 
-def cmd(text):
-    return f'<div class="cmd"><code{' tabindex=0' if len(text) > 300 else ''}>{e(text)}</code><button type="button">Copiar</button></div>'
+def cmd(text, t):
+    return f'<div class="cmd"><code{' tabindex=0' if len(text) > 300 else ''}>{e(text)}</code><button type="button">{t["COPY"]}</button></div>'
 
 
 def add(source, names):
@@ -89,17 +91,27 @@ def gh(source):
     return f'<a class="gh" href="https://github.com/{source}" target="_blank" rel="noopener">{source}</a>'
 
 
-def pic(name, w=92, h=100, lazy=True):
-    return f'<img src="img/{name}.webp" alt="" width="{w}" height="{h}"{" loading=lazy" if lazy else ""}>'
+def pic(base, name, w=92, h=100, lazy=True):
+    return f'<img src="{base}img/{name}.webp" alt="" width="{w}" height="{h}"{" loading=lazy" if lazy else ""}>'
 
 
-def pack(p, number, skills):
+def tr(item, lang):
+    """The item with its translated fields on top."""
+    return {**item, **item.get(lang, {})}
+
+
+def bare(text):
+    """Guide text without Markdown or wrapping quotes."""
+    return re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text).replace("`", "").strip('"')
+
+
+def pack(p, number, skills, lang, base):
     names = [s["name"] for s in skills if s["source"] == p["source"]]
-    info = p["pack"]
+    info, t = tr(p["pack"], lang), TEXT[lang]
     cast = [c for c in info["cast"] if c in names]
     cast = (cast + [n for n in names if n not in cast])[:3]
-    return (f'<article class="card pack" id="p{number}"><div class="trio">{"".join(pic(c, 74, 80, False) for c in cast)}</div>'
-            f'<h3>{e(info["title"])}</h3><p class="desc">{len(names)} skills: {e(info["description"])}</p><p class="where">Cola no terminal</p>{cmd(add(p["source"], names))}'
+    return (f'<article class="card pack" id="p{number}"><div class="trio">{"".join(pic(base, c, 74, 80, False) for c in cast)}</div>'
+            f'<h3>{e(info["title"])}</h3><p class="desc">{len(names)} skills: {e(info["description"])}</p><p class="where">{t["PASTE"]}</p>{cmd(add(p["source"], names), t)}'
             f'<p class="note">{e(info["note"])}</p>{gh(p["source"])}</article>')
 
 
@@ -113,48 +125,63 @@ def singular(text):
     return re.sub(r"s\b", "", re.sub(r"oes\b", "ao", text))
 
 
-def card(s, packs):
+def card(s, packs, lang, base):
     name, title, desc, example, source = (s[k] for k in ("name", "title", "description", "example", "source"))
+    t = TEXT[lang]
+    if lang == "en":
+        desc, example = bare(s["use"]), bare(s["prompt"])
     text = plain(" ".join((name, name.replace("-", " "), title, desc, example, source)))
     if source in packs:
         number, info = packs[source]
-        how = f'<a class="inpack" href="#p{number}">{e(info["pack"]["label"])}</a>'
+        how = f'<a class="inpack" href="#p{number}">{e(tr(info["pack"], lang)["label"])}</a>'
     else:
-        how = f'<p class="where">Cola no terminal</p>{cmd(add(source, [name]))}'
-    ex = "" if example == "/" + name else f'<p class="note">Exemplo: {e(example)}</p>'
-    only = '<p class="note">Só roda quando você digita o comando.</p>' if s["manual"] else ""
-    return (f'<article class="card" id="{name}" data-source="{source}" data-text="{e(text + " " + singular(text))}">{pic(name)}<div class="name"><h3>{e(title)}</h3><p class="slash">/{name}</p></div>'
+        how = f'<p class="where">{t["PASTE"]}</p>{cmd(add(source, [name]), t)}'
+    ex = "" if example == "/" + name else f'<p class="note">{t["EXAMPLE"]}: {e(example)}</p>'
+    only = f'<p class="note">{t["TYPED"]}</p>' if s["manual"] else ""
+    return (f'<article class="card" id="{name}" data-source="{source}" data-text="{e(text + " " + singular(text))}">{pic(base, name)}<div class="name"><h3>{e(title)}</h3><p class="slash">/{name}</p></div>'
             f'<p class="desc">{e(desc)}</p>{ex}{only}{how}{gh(source)}</article>')
 
 
-def site(packages, departments, skills):
+def page(packages, departments, skills, lang):
+    t, base = TEXT[lang], "" if lang == "pt" else "../"
     packs = {k: (i, p) for i, (k, p) in enumerate(((k, p) for k, p in packages.items() if "pack" in p), 1)}
     authors = "".join(f'<option value="{src}">{src} ({n})</option>' for src, n in Counter(s["source"] for s in skills).most_common())
-    nav = '<a href="#resultados" aria-current="true">Todas</a><a href="#pacotes">Pacotes</a>'
+    nav = '<a href="#resultados" aria-current="true">' + t["ALL"] + '</a><a href="#pacotes">' + t["PACKS_NAV"] + '</a>'
     depts = ""
     for i, d in enumerate(departments, 1):
-        nav += f'<a href="#d{i}">{e(d["name"])}</a>'
-        first, last = d["title"].rsplit(" ", 1)
-        cards = "".join(card(s, packs) for s in skills if s["department"] == d["name"])
-        depts += (f'<section id="d{i}"><p class="pill">Departamento {i:02}/{len(departments):02}</p><h2>{e(first)} {mark(e(last))}</h2>'
-                  f'<p class="lead">{e(d["lead"])}</p><div class="grid">{cards}</div></section>')
+        shown = tr(d, lang)
+        nav += f'<a href="#d{i}">{e(shown["name"])}</a>'
+        first, last = shown["title"].rsplit(" ", 1)
+        cards = "".join(card(s, packs, lang, base) for s in skills if s["department"] == d["name"])
+        depts += (f'<section id="d{i}"><p class="pill">{t["DEPT"]} {i:02}/{len(departments):02}</p><h2>{e(first)} {mark(e(last))}</h2>'
+                  f'<p class="lead">{e(shown["lead"])}</p><div class="grid">{cards}</div></section>')
     count = len(departments)
     html = (ROOT / "site" / "template.html").read_text(encoding="utf-8")
+    count = f'{t["NUMBERS"][count] if count < len(t["NUMBERS"]) else count} {t["DEPT_ONE" if count == 1 else "DEPT_MANY"]}'
+    total = f'{len(packs)} {t["PACKS_WORD"]}'
     for key, value in {
-        "HERO": mark("comigo"), "TOTAL": len(skills), "PACKED": sum(s["source"] in packs for s in skills), "NAV": nav, "AUTHORS": authors,
-        "DEPTS": depts, "REPO": REPO, "DEPTCOUNT": f"{NUMBERS[count] if count < len(NUMBERS) else count} departamento{'s' * (count != 1)}",
-        "PACKMARK": mark(f"{len(packs)} pacotes"), "PACKTOTAL": f"{len(packs)} pacotes", "PACKS": "".join(pack(p, i, skills) for i, p in packs.values()),
-        "ALLCMD": "".join(map(cmd, (f"git clone {REPO}.git", "cd agent-skills", "powershell -ExecutionPolicy Bypass -File .\\install.ps1"))),
+        **{k: v for k, v in t.items() if isinstance(v, str)},
+        "LANG": "pt-BR" if lang == "pt" else "en", "BASE": base, "SITE": SITE, "PATH": "/" if lang == "pt" else "/en/",
+        "OTHER_HREF": "en/" if lang == "pt" else "../", "OTHER_CODE": "en" if lang == "pt" else "pt-BR", "OTHER_SHORT": "EN" if lang == "pt" else "PT",
+        "HERO": mark(t["HERO_WORD"]), "TOTAL": len(skills), "PACKED": sum(s["source"] in packs for s in skills), "NAV": nav, "AUTHORS": authors,
+        "DEPTS": depts, "REPO": REPO, "DEPTCOUNT": count,
+        "PACKMARK": mark(total), "PACKTOTAL": total, "PACKS": "".join(pack(p, i, skills, lang, base) for i, p in packs.values()),
+        "ALLCMD": "".join(cmd(line, t) for line in (f"git clone {REPO}.git", "cd agent-skills", "powershell -ExecutionPolicy Bypass -File .\\install.ps1")),
     }.items():
         html = html.replace("{{" + key + "}}", str(value))
-    html = re.sub(r"(>|content=\"|, em )(" + "|".join(NUMBERS) + r") departamento", lambda m: m[1] + (m[2] if "em" in m[1] else m[2].capitalize()) + " departamento", html)
-    assert "{{" not in html
+    assert "{{" not in html, re.findall(r"{{\w+}}", html)
+    return html
+
+
+def site(packages, departments, skills):
     img = OUT / "img"
     shutil.rmtree(img, ignore_errors=True)
     img.mkdir(parents=True)
     sprites.draw([s["name"] for s in skills], img)
     shutil.copy(ROOT / "site" / "avatar.webp", img)
-    (OUT / "index.html").write_text(html, encoding="utf-8", newline="\n")
+    for lang, folder in (("pt", OUT), ("en", OUT / "en")):
+        folder.mkdir(exist_ok=True)
+        (folder / "index.html").write_text(page(packages, departments, skills, lang), encoding="utf-8", newline="\n")
 
 
 def fill(name, blocks):

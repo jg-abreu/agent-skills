@@ -1,20 +1,24 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="{{LANG}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{{TOTAL}} skills que eu uso | João Abreu</title>
-<meta name="description" content="As {{TOTAL}} skills que eu uso no Claude Code, em {{DEPTCOUNT}}, com o comando pronto e o link de cada projeto.">
-<meta property="og:title" content="{{TOTAL}} skills que trabalham comigo">
-<meta property="og:description" content="{{DEPTCOUNT}}, cada skill com o comando pronto e o link do projeto.">
-<link rel="icon" href="img/icon.webp">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{META_DESC}}">
+<meta property="og:title" content="{{OG_TITLE}}">
+<meta property="og:description" content="{{OG_DESC}}">
+<link rel="alternate" hreflang="pt-BR" href="{{SITE}}/"><link rel="alternate" hreflang="en" href="{{SITE}}/en/"><link rel="canonical" href="{{SITE}}{{PATH}}">
+<meta property="og:image" content="{{SITE}}/img/hero.webp">
+<script>document.documentElement.dataset.theme=(()=>{try{return localStorage.theme}catch{}})()||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')</script>
+<link rel="icon" href="{{BASE}}img/icon.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500&display=swap">
 <style>
-:root{color-scheme:light;--ink:#0b0b0b;--orange:#F26B21;--button:#FF7A2B;--soft:#ECECEE;--gray:#5a5a61}
+:root{color-scheme:light;--bg:#fff;--ink:#0b0b0b;--panel:#0b0b0b;--code:#0b0b0b;--line:#DCDCE1;--orange:#F26B21;--button:#FF7A2B;--soft:#ECECEE;--gray:#5a5a61;--link:var(--link);--tint:#FFF0E6;--tint2:#FFE1CD;--tinted:#8F3508}
+:root[data-theme=dark]{color-scheme:dark;--bg:#17171c;--ink:#F4F4F6;--panel:#25252d;--code:#0c0c10;--line:#3a3a45;--soft:#2b2b34;--gray:#b1b1bd;--link:#FF9A5E;--tint:#3a2418;--tint2:#4a2d1c;--tinted:#FFB486}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:var(--ink);font:500 16.5px/1.45 Figtree,system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16.5px/1.45 Figtree,system-ui,sans-serif}
 main{max-width:1120px;margin:auto;padding:26px 16px 60px}
 img{image-rendering:pixelated;display:block}
 h1,h2,h3,p{margin:0}
@@ -27,24 +31,30 @@ h3{font-size:25px;line-height:1.06;letter-spacing:-.035em}
 .me img{width:46px;height:46px;border-radius:50%;image-rendering:auto}
 .me small{display:block;font-weight:500;font-size:14.5px;color:var(--gray)}
 .logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(160deg,#FF8A3C,#F1641A)}
+.tools{display:flex;align-items:center;gap:8px}
+.tools a,.tools button{min-width:44px;min-height:44px;display:grid;place-items:center;padding:0 12px;border-radius:22px;background:var(--soft);color:var(--ink);font:800 15px Figtree,sans-serif;text-decoration:none}
+.tools button{padding:0}
+.tools a:hover,.tools button:hover{background:var(--line)}
+.tools button svg{width:21px;fill:currentColor}
+:root:not([data-theme=dark]) .sun,[data-theme=dark] .moon{display:none}
 .mark{position:relative;display:inline-block;z-index:0}
 .mark svg{position:absolute;left:0;bottom:-.12em;width:100%;height:.16em;z-index:-1;fill:var(--orange);stroke:var(--orange);stroke-width:6;stroke-linejoin:round}
-.lead{text-align:center;color:#555;font-size:clamp(17px,4.6vw,21px);max-width:34em;margin:16px auto 0;text-wrap:balance}
+.lead{text-align:center;color:var(--gray);font-size:clamp(17px,4.6vw,21px);max-width:34em;margin:16px auto 0;text-wrap:balance}
 .hero{width:100%;max-width:820px;height:auto;margin:22px auto 0}
-.how{position:relative;background:var(--ink);color:#fff;border-radius:26px;padding:26px 22px;max-width:820px;margin:auto}
+.how{position:relative;background:var(--panel);color:#fff;border-radius:26px;padding:26px 22px;max-width:820px;margin:auto}
 .how h2{font-size:27px;text-align:left}
 .how ol{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px;counter-reset:n}
 .how li{display:grid;grid-template-columns:30px 1fr;gap:12px;counter-increment:n}
-.how li::before{content:counter(n);width:30px;height:30px;border-radius:50%;background:var(--orange);color:var(--ink);font-weight:800;display:grid;place-items:center}
+.how li::before{content:counter(n);width:30px;height:30px;border-radius:50%;background:var(--orange);color:#0b0b0b;font-weight:800;display:grid;place-items:center}
 [hidden]{display:none!important}
-.bar{position:sticky;top:0;z-index:5;background:#fff;margin:26px -16px 0;padding-top:11px;border-bottom:1px solid var(--soft)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);margin:26px -16px 0;padding-top:11px;border-bottom:1px solid var(--soft)}
 #filtros{display:flex;gap:8px;padding:0 16px}
-.field{flex:1;display:flex;align-items:center;gap:9px;background:#fff;border:2px solid #DCDCE1;border-radius:24px;padding:0 16px}
+.field{flex:1;display:flex;align-items:center;gap:9px;background:var(--bg);border:2px solid var(--line);border-radius:24px;padding:0 16px}
 .field:focus-within{border-color:var(--orange)}
 .field svg{flex:none;width:20px;fill:none;stroke:var(--gray);stroke-width:2.6;stroke-linecap:round}
 #busca{flex:1;width:100%;height:46px;border:0;outline:0;background:none;color:inherit;font:600 16.5px Figtree,sans-serif}
 #busca::placeholder{color:var(--gray);font-weight:500}
-#autor{flex:0 1 auto;max-width:38%;height:50px;border:2px solid #DCDCE1;border-radius:24px;background:#fff;color:inherit;font:700 16px Figtree,sans-serif;padding:0 12px;text-overflow:ellipsis;cursor:pointer}
+#autor{flex:0 1 auto;max-width:38%;height:50px;border:2px solid var(--line);border-radius:24px;background:var(--bg);color:inherit;font:700 16px Figtree,sans-serif;padding:0 12px;text-overflow:ellipsis;cursor:pointer}
 nav{position:relative;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:9px 16px 11px}
 #resultados{scroll-margin-top:122px;min-height:70vh}
 .count{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin-top:14px;font-weight:700;color:var(--gray)}
@@ -56,11 +66,11 @@ nav{position:relative;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;
 .flat section,.flat .grid{display:contents}
 .flat .pill,.flat section>h2,.flat section>.lead{display:none}
 nav a{flex:none;min-height:44px;display:flex;align-items:center;padding:0 17px;border-radius:24px;background:var(--soft);color:inherit;text-decoration:none;font-weight:700}
-nav a:hover,nav a[aria-current]{background:var(--ink);color:#fff}
+nav a:hover,nav a[aria-current]{background:var(--ink);color:var(--bg)}
 section{padding-top:46px}
 .pill{width:max-content;margin:0 auto 12px;background:var(--soft);border-radius:22px;padding:6px 18px;font-weight:700;font-size:17px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px;margin-top:26px}
-.card{border:2px solid #DCDCE1;border-radius:24px;padding:16px;box-shadow:0 4px 12px #14142810;display:grid;grid-template-columns:92px minmax(0,1fr);column-gap:14px;align-content:start;align-items:center;scroll-margin-top:136px}
+.card{border:2px solid var(--line);border-radius:24px;padding:16px;box-shadow:0 4px 12px #14142810;display:grid;grid-template-columns:92px minmax(0,1fr);column-gap:14px;align-content:start;align-items:center;scroll-margin-top:136px}
 .card>*{grid-column:1/-1}
 .card>img{grid-column:1}
 .card>.name{grid-column:2}
@@ -70,22 +80,23 @@ section{padding-top:46px}
 .desc{margin-top:12px}
 .where{font-weight:700;font-size:14px;margin-top:14px}
 .note{font-size:14.5px;color:var(--gray);margin-top:8px;overflow-wrap:anywhere}
-.cmd{display:flex;align-items:center;gap:8px;background:var(--ink);border-radius:13px;padding:7px 7px 7px 13px;margin-top:6px}
+.cmd{display:flex;align-items:center;gap:8px;background:var(--code);border-radius:13px;padding:7px 7px 7px 13px;margin-top:6px}
 code{flex:1;max-height:212px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#66666d transparent;font:500 13px/1.45 "JetBrains Mono",monospace;color:#F3F3F5;overflow-wrap:anywhere}
-button{flex:none;min-width:78px;min-height:44px;border:0;border-radius:9px;background:var(--button);color:var(--ink);font:800 14px Figtree,sans-serif;padding:0 11px;cursor:pointer}
+button{flex:none;min-width:78px;min-height:44px;border:0;border-radius:9px;background:var(--button);color:#0b0b0b;font:800 14px Figtree,sans-serif;padding:0 11px;cursor:pointer}
 button:hover{background:#FF9352}
-.gh{justify-self:start;display:inline-block;padding:13px 0 3px;color:#B5440C;font-weight:700;font-size:14.5px;overflow-wrap:anywhere}
-.inpack{display:flex;align-items:center;min-height:44px;margin-top:14px;border-radius:13px;background:#FFF0E6;color:#8F3508;font-weight:800;font-size:15px;padding:8px 14px;text-decoration:none}
-.inpack:hover{background:#FFE1CD}
+.gh{justify-self:start;display:inline-block;padding:13px 0 3px;color:var(--link);font-weight:700;font-size:14.5px;overflow-wrap:anywhere}
+.inpack{display:flex;align-items:center;min-height:44px;margin-top:14px;border-radius:13px;background:var(--tint);color:var(--tinted);font-weight:800;font-size:15px;padding:8px 14px;text-decoration:none}
+.inpack:hover{background:var(--tint2)}
 .crew{width:100%;max-width:640px;height:auto;margin:48px auto -8px}
-.end{position:relative;background:var(--ink);color:#fff;border-radius:30px;padding:34px 20px;text-align:center}
+.end{position:relative;background:var(--panel);color:#fff;border-radius:30px;padding:34px 20px;text-align:center}
 .end h2{font-size:clamp(30px,8vw,50px)}
 .end>p{color:#D5D5DA;margin:14px auto 0;max-width:31em;font-size:18px}
 .all{max-width:620px;margin:22px auto 0;text-align:left}
 .all .cmd{background:#232327}
-.big{display:block;background:var(--button);color:var(--ink);border-radius:18px;padding:21px 14px;margin:22px auto 0;max-width:480px;text-decoration:none;font-weight:900;font-size:21px}
+[data-theme=dark] .all .cmd{background:var(--code)}
+.big{display:block;background:var(--button);color:#0b0b0b;border-radius:18px;padding:21px 14px;margin:22px auto 0;max-width:480px;text-decoration:none;font-weight:900;font-size:21px}
 .big:hover{background:#FF9352}
-footer a{color:#B5440C}
+footer a{color:var(--link)}
 footer{text-align:center;color:var(--gray);font-size:14px;max-width:46em;margin:26px auto 0}
 :focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -95,44 +106,51 @@ footer{text-align:center;color:var(--gray);font-size:14px;max-width:46em;margin:
 <main>
 <header>
 <div class="top">
-<a class="me" href="https://github.com/jg-abreu" target="_blank" rel="noopener"><img src="img/avatar.webp" alt="" width="46" height="46"><span>João Abreu<small>@jg-abreu</small></span></a>
-<svg class="logo" viewBox="0 0 100 100" role="img" aria-label="Marca /a de João Abreu"><path fill="#fff" transform="translate(20.00 69.36) scale(0.05631)" d="M0.0 48.23741126060486 195.46415972709656 -735.7625887393951H304.8832561969757L109.41909646987915 48.23741126060486Z M613.1203651428223 12.0Q572.7079012393951 12.0 535.9808194637299 5.105246901512146Q499.2537376880646 -1.789506196975708 470.73603069782257 -18.695978045463562Q442.21832370758057 -35.602449893951416 425.9466038942337 -65.1902562379837Q409.67488408088684 -94.77806258201599 409.67488408088684 -140.14240956306458Q409.67488408088684 -200.09440684318542 438.7047002315521 -236.38873386383057Q467.7345163822174 -272.6830608844757 521.5415474176407 -291.2731177806854Q575.348578453064 -309.86317467689514 649.82634806633 -316.18150305747986Q724.304117679596 -322.4998314380646 815.2869386672974 -322.4998314380646V-347.7465646266937Q815.2869386672974 -373.9178001880646 803.3901171684265 -390.69305324554443Q791.4932956695557 -407.4683063030243 768.0851594209671 -415.75836765766144Q744.6770231723785 -424.0484290122986 708.2743422985077 -424.0484290122986Q679.3470342159271 -424.0484290122986 655.0419030189514 -418.55353367328644Q630.7367718219757 -413.0586383342743 616.4678577184677 -402.03856551647186Q602.1989436149597 -391.01849269866943 602.1989436149597 -373.707288980484V-365.5801227092743H429.0795006752014Q428.0795006752014 -369.81753396987915 427.96993482112885 -373.3810638189316Q427.8603689670563 -376.944593667984 427.8603689670563 -381.8759591579437Q427.8603689670563 -428.9663531780243 460.92663764953613 -464.437140583992Q493.992906332016 -499.9079279899597 557.7970832586288 -519.6069868803024Q621.6012601852417 -539.3060457706451 713.6428434848785 -539.3060457706451Q799.135226726532 -539.3060457706451 860.7838104963303 -521.7459958791733Q922.4323942661285 -504.1859459877014 955.7964253425598 -466.3455296754837Q989.1604564189911 -428.505113363266 989.1604564189911 -366.395765542984V-148.1703655719757Q989.1604564189911 -130.8007366657257 997.7631243467331 -120.46037364006042Q1006.3657922744751 -110.12001061439514 1022.310953617096 -110.12001061439514H1065.604410648346V-6.392959833145142Q1052.9524040222168 -0.7625887393951416 1025.8635901212692 5.5Q998.7747762203217 11.762588739395142 964.7462873458862 11.762588739395142Q923.5416355133057 11.762588739395142 895.9588718414307 2.59521484375Q868.3761081695557 -6.572159051895142 852.8279368877411 -22.946945905685425Q837.2797656059265 -39.32173275947571 830.9137232303619 -60.19310164451599H823.6711540222168Q800.0000870227814 -38.662659645080566 768.8429273366928 -22.169167160987854Q737.6857676506042 -5.675674676895142 699.0194681882858 3.162162661552429Q660.3531687259674 12.0 613.1203651428223 12.0ZM669.7231967449188 -103.09858822822571Q693.1400377750397 -103.09858822822571 718.4452222585678 -109.23652768135071Q743.750406742096 -115.37446713447571 765.7914843559265 -127.16374278068542Q787.8325619697571 -138.95301842689514 801.5597503185272 -156.63362050056458Q815.2869386672974 -174.314222574234 815.2869386672974 -197.42298531532288V-230.36279296875Q738.3188378810883 -230.36279296875 686.641574382782 -222.29673743247986Q634.9643108844757 -214.23068189620972 609.2212001085281 -197.62364172935486Q583.4780893325806 -181.0166015625 583.4780893325806 -154.34587168693542Q583.4780893325806 -134.64327955245972 595.417582154274 -123.44102454185486Q607.3570749759674 -112.23876953125 627.1352974176407 -107.66867887973785Q646.913519859314 -103.09858822822571 669.7231967449188 -103.09858822822571Z"/></svg>
+<a class="me" href="https://github.com/jg-abreu" target="_blank" rel="noopener"><img src="{{BASE}}img/avatar.webp" alt="" width="46" height="46"><span>João Abreu<small>@jg-abreu</small></span></a>
+<div class="tools"><a id="lang" href="{{OTHER_HREF}}" hreflang="{{OTHER_CODE}}" lang="{{OTHER_CODE}}" aria-label="{{OTHER_LANG}}">{{OTHER_SHORT}}</a>
+<button type="button" id="theme" aria-label="{{THEME}}" title="{{THEME}}"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.8 8.8 0 0 1 9.4 3.5a8.8 8.8 0 1 0 11.1 11.1Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 1.5v3.2M12 19.3v3.2M1.5 12h3.2M19.3 12h3.2M4.6 4.6l2.2 2.2M17.2 17.2l2.2 2.2M4.6 19.4l2.2-2.2M17.2 6.8l2.2-2.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+<svg class="logo" viewBox="0 0 100 100" role="img" aria-label="{{LOGO_ALT}}"><path fill="#fff" transform="translate(20.00 69.36) scale(0.05631)" d="M0.0 48.23741126060486 195.46415972709656 -735.7625887393951H304.8832561969757L109.41909646987915 48.23741126060486Z M613.1203651428223 12.0Q572.7079012393951 12.0 535.9808194637299 5.105246901512146Q499.2537376880646 -1.789506196975708 470.73603069782257 -18.695978045463562Q442.21832370758057 -35.602449893951416 425.9466038942337 -65.1902562379837Q409.67488408088684 -94.77806258201599 409.67488408088684 -140.14240956306458Q409.67488408088684 -200.09440684318542 438.7047002315521 -236.38873386383057Q467.7345163822174 -272.6830608844757 521.5415474176407 -291.2731177806854Q575.348578453064 -309.86317467689514 649.82634806633 -316.18150305747986Q724.304117679596 -322.4998314380646 815.2869386672974 -322.4998314380646V-347.7465646266937Q815.2869386672974 -373.9178001880646 803.3901171684265 -390.69305324554443Q791.4932956695557 -407.4683063030243 768.0851594209671 -415.75836765766144Q744.6770231723785 -424.0484290122986 708.2743422985077 -424.0484290122986Q679.3470342159271 -424.0484290122986 655.0419030189514 -418.55353367328644Q630.7367718219757 -413.0586383342743 616.4678577184677 -402.03856551647186Q602.1989436149597 -391.01849269866943 602.1989436149597 -373.707288980484V-365.5801227092743H429.0795006752014Q428.0795006752014 -369.81753396987915 427.96993482112885 -373.3810638189316Q427.8603689670563 -376.944593667984 427.8603689670563 -381.8759591579437Q427.8603689670563 -428.9663531780243 460.92663764953613 -464.437140583992Q493.992906332016 -499.9079279899597 557.7970832586288 -519.6069868803024Q621.6012601852417 -539.3060457706451 713.6428434848785 -539.3060457706451Q799.135226726532 -539.3060457706451 860.7838104963303 -521.7459958791733Q922.4323942661285 -504.1859459877014 955.7964253425598 -466.3455296754837Q989.1604564189911 -428.505113363266 989.1604564189911 -366.395765542984V-148.1703655719757Q989.1604564189911 -130.8007366657257 997.7631243467331 -120.46037364006042Q1006.3657922744751 -110.12001061439514 1022.310953617096 -110.12001061439514H1065.604410648346V-6.392959833145142Q1052.9524040222168 -0.7625887393951416 1025.8635901212692 5.5Q998.7747762203217 11.762588739395142 964.7462873458862 11.762588739395142Q923.5416355133057 11.762588739395142 895.9588718414307 2.59521484375Q868.3761081695557 -6.572159051895142 852.8279368877411 -22.946945905685425Q837.2797656059265 -39.32173275947571 830.9137232303619 -60.19310164451599H823.6711540222168Q800.0000870227814 -38.662659645080566 768.8429273366928 -22.169167160987854Q737.6857676506042 -5.675674676895142 699.0194681882858 3.162162661552429Q660.3531687259674 12.0 613.1203651428223 12.0ZM669.7231967449188 -103.09858822822571Q693.1400377750397 -103.09858822822571 718.4452222585678 -109.23652768135071Q743.750406742096 -115.37446713447571 765.7914843559265 -127.16374278068542Q787.8325619697571 -138.95301842689514 801.5597503185272 -156.63362050056458Q815.2869386672974 -174.314222574234 815.2869386672974 -197.42298531532288V-230.36279296875Q738.3188378810883 -230.36279296875 686.641574382782 -222.29673743247986Q634.9643108844757 -214.23068189620972 609.2212001085281 -197.62364172935486Q583.4780893325806 -181.0166015625 583.4780893325806 -154.34587168693542Q583.4780893325806 -134.64327955245972 595.417582154274 -123.44102454185486Q607.3570749759674 -112.23876953125 627.1352974176407 -107.66867887973785Q646.913519859314 -103.09858822822571 669.7231967449188 -103.09858822822571Z"/></svg></div>
 </div>
-<h1>{{TOTAL}} skills que trabalham {{HERO}}</h1>
-<p class="lead">{{DEPTCOUNT}} com tudo que eu uso no Claude Code, cada skill com o comando pronto e o link do projeto.</p>
-<img class="hero" src="img/hero.webp" alt="Polvo roxo de fone laranja no computador, com um tentáculo em cada tarefa" width="1760" height="1160">
+<h1>{{H1}}</h1>
+<p class="lead">{{LEAD}}</p>
+<img class="hero" src="{{BASE}}img/hero.webp" alt="{{HERO_ALT}}" width="1760" height="1160">
 </header>
-<div class="how"><h2>Como instalar</h2><ol>
-<li>Copia o comando e cola no terminal. Precisa do Node 18 ou mais novo e do Git.</li>
-<li>Abre uma conversa nova no Claude Code e escreve o nome da skill com a barra, ou só pede o que você precisa.</li>
-<li>Travou? Cola o link do GitHub no Claude Code e pede “instala essa skill pra mim”.</li>
+<div class="how"><h2>{{HOW}}</h2><ol>
+<li>{{HOW1}}</li>
+<li>{{HOW2}}</li>
+<li>{{HOW3}}</li>
 </ol></div>
 <div class="bar">
 <form id="filtros" role="search" hidden>
-<label class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="busca" type="search" placeholder="Buscar: teste, preço, animação" aria-label="Buscar skill" autocomplete="off" enterkeyhint="search"></label>
-<select id="autor" aria-label="Filtrar por autor"><option value="">Todos os autores</option>{{AUTHORS}}</select>
+<label class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="busca" type="search" placeholder="{{SEARCH}}" aria-label="{{SEARCH_LABEL}}" autocomplete="off" enterkeyhint="search"></label>
+<select id="autor" aria-label="{{AUTHOR_LABEL}}"><option value="">{{ALL_AUTHORS}}</option>{{AUTHORS}}</select>
 </form>
-<nav aria-label="Departamentos">{{NAV}}</nav>
+<nav {{NAV_LABEL}}>{{NAV}}</nav>
 </div>
 <div id="resultados">
-<p class="count"><span id="conta" role="status">{{TOTAL}} skills</span><button type="button" id="limpar" class="limpa" hidden>Limpar filtros</button></p>
-<div id="nada" hidden><img src="img/empty.webp" alt="" width="138" height="150"><h2>Nenhuma skill com isso</h2><p class="lead">Tenta uma palavra mais curta ou limpa os filtros pra ver todas.</p><button type="button" class="limpa">Limpar filtros</button></div>
-<section id="pacotes"><h2>Comece pelos {{PACKMARK}}</h2><p class="lead">Eles já trazem {{PACKED}} das {{TOTAL}} skills. Não precisa instalar tudo: escolhe o que você usa.</p><div class="grid">{{PACKS}}</div></section>
+<p class="count"><span id="conta" role="status">{{TOTAL}} skills</span><button type="button" id="limpar" class="limpa" hidden>{{CLEAR}}</button></p>
+<div id="nada" hidden><img src="{{BASE}}img/empty.webp" alt="" width="138" height="150"><h2>{{NONE}}</h2><p class="lead">{{NONE_HINT}}</p><button type="button" class="limpa">{{CLEAR}}</button></div>
+<section id="pacotes"><h2>{{PACKS_H}}</h2><p class="lead">{{PACKS_LEAD}}</p><div class="grid">{{PACKS}}</div></section>
 {{DEPTS}}
 </div>
-<img class="crew" src="img/crew.webp" alt="Sete polvos comemorando" width="1490" height="300" loading="lazy">
-<section class="end" id="todas"><h2>Quer as {{TOTAL}} de uma vez?</h2><p>No Windows, o instalador do repositório baixa todas e mostra o que deu certo. Cola uma linha por vez no PowerShell.</p>
+<img class="crew" src="{{BASE}}img/crew.webp" alt="{{CREW_ALT}}" width="1490" height="300" loading="lazy">
+<section class="end" id="todas"><h2>{{END_H}}</h2><p>{{END_P}}</p>
 <div class="all">{{ALLCMD}}</div>
-<a class="big" href="{{REPO}}" target="_blank" rel="noopener">Ver o repositório no GitHub</a></section>
-<footer>As skills são feitas por outras pessoas e seguem a licença de cada projeto. Olha o SKILL.md antes de instalar. Visual inspirado em <a href="https://claude.ai/artifact/E4Mb9Q8jUDtMyNs2GGXwAz" target="_blank" rel="noopener">40 skills do Claude</a>.</footer>
+<a class="big" href="{{REPO}}" target="_blank" rel="noopener">{{REPO_LINK}}</a></section>
+<footer>{{FOOTER}} <a href="https://claude.ai/artifact/E4Mb9Q8jUDtMyNs2GGXwAz" target="_blank" rel="noopener">40 skills do Claude</a>.</footer>
 </main>
 <script>
 document.addEventListener('click', async ev => {
   const b = ev.target.closest('.cmd button'); if (!b) return;
-  const code = b.previousElementSibling; let label = 'Copiado';
+  const code = b.previousElementSibling; {{COPIED}};
   try { await navigator.clipboard.writeText(code.textContent) }
-  catch { getSelection().selectAllChildren(code); label = 'Selecionado' }
-  b.textContent = label; setTimeout(() => b.textContent = 'Copiar', 1600);
+  catch { getSelection().selectAllChildren(code); {{SELECTED}} }
+  b.textContent = label; setTimeout(() => {{COPY_AGAIN}}, 1600);
+});
+document.getElementById('theme').addEventListener('click', () => {
+  const root = document.documentElement;
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.theme = root.dataset.theme } catch {}
 });
 const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)];
 const box = $('#busca'), author = $('#autor'), results = $('#resultados'), chips = $$('nav a'), packs = $('#pacotes');
@@ -164,9 +182,12 @@ function show(scroll) {
   }
   const url = new URL(location.href);
   for (const [k, v] of [['q', box.value.trim()], ['depto', dept], ['autor', author.value]]) v ? url.searchParams.set(k, v) : url.searchParams.delete(k);
+  link(url.searchParams);
   try { history.replaceState(null, '', url) } catch {}
   if (scroll) results.scrollIntoView({behavior: 'instant'});
 }
+// The other language keeps the filters, not the search: its words are different.
+function link(params) { const p = new URLSearchParams(params); p.delete('q'); $('#lang').search = p }
 function clear() { box.value = author.value = dept = '' }
 
 for (const a of chips) a.addEventListener('click', ev => {
@@ -195,6 +216,7 @@ author.value = start.get('autor') || '';
 if (author.selectedIndex < 0) author.value = '';
 if (chips.some(a => a.hash === '#' + start.get('depto') && a.hash !== '#resultados')) dept = start.get('depto');
 $('#filtros').hidden = false;
+link(new URLSearchParams(location.search));
 show(!!(box.value || author.value || dept));
 </script>
 </body>

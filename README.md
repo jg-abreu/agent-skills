@@ -4,7 +4,7 @@
 
 When I set up a new Windows machine, I want the skills I use in Claude Code and Codex back in one place. I keep my selection here with a PowerShell installer and a guide to when I use each skill.
 
-[Browse the skills guide](GUIDE.md) · [View the installer](install.ps1)
+[Open the site](https://skills.joaoabreu.dev/en/) · [Browse the skills guide](GUIDE.md) · [View the installer](install.ps1)
 
 ## Usage examples
 
@@ -51,9 +51,9 @@ Running it again reinstalls those names from upstream. The list fixes which skil
 
 ## Change the list
 
-The list lives in [skills.json](skills.json). The installer reads it, and every push to `main` rebuilds the site, the guide and the table above.
+The list lives in [skills.json](skills.json). The installer reads it, and every push to `main` rebuilds the [site](https://skills.joaoabreu.dev), the guide and the table above. Cloudflare builds and hosts the site.
 
-- **Add a skill:** an entry with `name` and `source` is enough. The description then comes from the skill's own `SKILL.md`, and `department`, `description` and `example` override the defaults.
+- **Add a skill:** an entry with `name` and `source` is enough. The description then comes from the skill's own `SKILL.md`, and `department`, `description` and `example` (Portuguese), `use` and `prompt` (English) override the defaults.
 - **Remove a skill:** delete its entry.
 
 If a name doesn't exist in its source, the build fails and the published site stays as it was. To preview locally, run `pip install pillow`, then `python site/build.py`, and open `docs/index.html`.
