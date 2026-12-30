@@ -1,0 +1,8 @@
+{
+  // Cloudflare runs: pip install -r requirements.txt && python site/build.py
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "agent-skills",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./docs" },
+  "routes": [{ "pattern": "skills.joaoabreu.dev", "custom_domain": true }]
+}
