@@ -306,6 +306,7 @@ CAST = {
     "n8n-agents": ("phones", P, "agents"), "prompt-master": ("wizard", B, "wand"), "canvas-design": ("beret", R, "palette"),
     "impeccable": ("crown", Y, "ruler"), "ui-ux-pro-max": ("goggles", G, "swatches"), "design-critique": ("top", BR, "eye"),
     "frontend-slides": ("party", B, "board"), "copywriting": ("fedora", R, "pen"), "cro": ("band", G, "gauge"), "offers": ("party", G, "gift"),
+    "devkit": ("hard", O, "case"), "ingles": ("grad", B, "mic"), "playwright": ("goggles", G, "cursor"),
     "ads": ("cap", B, "megaphone"), "seo-audit": ("explorer", BR, "binoc"), "content-strategy": ("propeller", O, "tickets"),
     "social": ("beanie", O, "video"), "marketing-psychology": ("grad", P, "question"), "call-prep": ("phones", K, "case"),
 }
@@ -336,7 +337,8 @@ ICONS = {
 }
 
 
-def hero(out):
+def scene(pupils):
+    """The mascot at its desk. Without pupils, the page draws them and makes them follow the pointer."""
     img = Image.new("RGBA", (176, 116), (0, 0, 0, 0))
     go = lambda l, flat=False, k=2: paint(img, l, flat, k=k)
     skin = P
@@ -355,7 +357,8 @@ def hero(out):
     go(Layer().rect(48, 38, 8, 20, O, 2).rect(116, 38, 8, 20, O, 2))
     f = Layer()
     for x in (72, 100):
-        f.ell(x, 46, 9, 10, INK).ell(x, 46, 8, 9, W).ell(x + 1, 48, 4, 5, INK).rect(x - 1, 44, 3, 3, W)
+        f.ell(x, 46, 9, 10, INK).ell(x, 46, 8, 9, W)
+        if pupils: f.ell(x + 1, 48, 4, 5, INK).rect(x - 1, 44, 3, 3, W)
     f.rect(80, 63, 12, 2, INK).rect(78, 61, 2, 2, INK).rect(92, 61, 2, 2, INK)
     f.rect(60, 59, 7, 3, "#E58FC4", 1).rect(105, 59, 7, 3, "#E58FC4", 1)
     f.ell(74, 22, 3, 2, "#A67BE3").ell(82, 18, 1, 1, "#A67BE3").ell(98, 21, 2, 1, "#A67BE3")
@@ -375,7 +378,15 @@ def hero(out):
     # arms on the desk: one at the mug, one at the keyboard
     go(tentacle([(74, 94), (70, 112), (56, 106), (49, 99)], 5, 2, skin), k=1)
     go(tentacle([(92, 94), (90, 110), (102, 108), (110, 103)], 5, 2, skin), k=1)
-    save(img, out / "hero.webp", 10)
+    return img
+
+
+def hero(out):
+    save(scene(True), out / "hero.webp", 10)  # whole, for link previews
+    save(scene(False), out / "hero-open.webp", 10)
+    pupil = Image.new("RGBA", (9, 11), (0, 0, 0, 0))
+    for (x, y), c in Layer().ell(4, 5, 4, 5, INK).rect(2, 1, 3, 3, W).p.items(): pupil.putpixel((x, y), c + (255,))
+    save(pupil, out / "pupil.webp", 10)
 
 
 def crew(out):
@@ -393,7 +404,7 @@ def crew(out):
 
 
 def draw(names, out):
-    for i, (file, name) in enumerate([(n, n) for n in names] + [("empty", "ask-matt"), ("icon", "domain-modeling")]):
+    for i, (file, name) in enumerate(names + [("empty", "ask-matt"), ("icon", "domain-modeling")]):
         h, hc, it = outfit(name)
         im = Image.new("RGBA", (46, 50), (0, 0, 0, 0))
         octopus(im, h, hc, P if file == "icon" else skin_for(i, hc), it, dx=0, dy=6)

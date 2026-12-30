@@ -49,7 +49,7 @@ def dump(data):
     line = lambda o: json.dumps(o, ensure_ascii=False)
     skills = ",\n".join("    {\n" + ",\n".join(f"      {line(k)}: {line(v)}" for k, v in s.items()) + "\n    }" for s in data["skills"])
     rows = lambda key: ",\n".join("    " + line(o) for o in data[key])
-    return f'{{\n  "packages": [\n{rows("packages")}\n  ],\n  "departments": [\n{rows("departments")}\n  ],\n  "skills": [\n{skills}\n  ]\n}}\n'
+    return f'{{\n  "packages": [\n{rows("packages")}\n  ],\n  "departments": [\n{rows("departments")}\n  ],\n  "plugins": [\n{rows("plugins")}\n  ],\n  "skills": [\n{skills}\n  ]\n}}\n'
 
 
 def sync():

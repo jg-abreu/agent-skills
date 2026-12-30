@@ -58,12 +58,25 @@ Running it again reinstalls those names from upstream. The list fixes which skil
 | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Designing and auditing front ends | 1 | Apache 2.0 |
 <!-- sources:end -->
 
+## Plugins
+
+A skill teaches Claude one task. A plugin is a package that can bring several skills and tools together.
+
+<!-- plugins:start -->
+| Plugin | What it does | Install in Claude Code | License |
+| --- | --- | --- | --- |
+| [DevKit](https://github.com/jg-abreu/devkit) · made by me | A career toolbox for developers in Brazil: résumé, LinkedIn, GitHub, posts, applications and messages. It speaks Portuguese. | `/plugin marketplace add jg-abreu/devkit`<br>`/plugin install devkit@devkit` | MIT |
+| [Método dos Poliglotas](https://github.com/jg-abreu/metodo-dos-poliglotas) · made by me | An English teacher for Brazilians: suggests what to watch, practises by text or voice and keeps your progress. | `/plugin marketplace add jg-abreu/metodo-dos-poliglotas`<br>`/plugin install ingles@professor-ingles` | MIT |
+| [Playwright](https://github.com/microsoft/playwright-mcp) | Lets Claude open sites, click, fill in forms and take screenshots. | `/plugin install playwright@claude-plugins-official` | Apache 2.0 |
+<!-- plugins:end -->
+
 ## Change the list
 
 The list lives in [skills.json](skills.json). The installer reads it, and every push to `main` rebuilds the [site](https://skills.joaoabreu.dev), the guide and the table above. Cloudflare builds and hosts the site.
 
 - **Add a skill:** an entry with `name` and `source` is enough. The description then comes from the skill's own `SKILL.md`, and `department`, `description` and `example` (Portuguese), `use` and `prompt` (English) override the defaults.
 - **Remove a skill:** delete its entry.
+- **Plugins:** they have their own `plugins` list, edited by hand. Skills and plugins from my account glow on the site.
 
 On my machine, a Claude Code `SessionStart` hook runs [site/sync.py](site/sync.py), which adds the public skills I install with the skills CLI and removes the ones I delete. Turning a skill off doesn't change the list.
 

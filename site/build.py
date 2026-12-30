@@ -14,7 +14,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs"
-REPO = "https://github.com/jg-abreu/agent-skills"
+OWNER = "jg-abreu"  # skills and plugins from this account get the glow and the badge
+REPO = f"https://github.com/{OWNER}/agent-skills"
 SITE = "https://skills.joaoabreu.dev"
 TEXT = json.loads((ROOT / "site" / "text.json").read_text(encoding="utf-8"))
 OTHER = {"name": "Outras", "title": "Outras & Novas", "lead": "Skills que acabaram de entrar no repositório.", "guide": "Other skills",
@@ -66,19 +67,18 @@ def load():
     skills = data["skills"]
     departments = [d for d in departments if any(s["department"] == d["name"] for s in skills)]
     packages = {k: p for k, p in packages.items() if any(s["source"] == k for s in skills)}
-    return packages, departments, skills
+    plugins = data.get("plugins", [])
+    for p in plugins:
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", p["name"]) or not re.fullmatch(r"[\w.-]+/[\w.-]+", p["source"]):
+            raise SystemExit(f"skills.json: invalid plugin: {p['name']!r}, {p['source']!r}")
+    return packages, departments, skills, plugins
 
 
 e = lambda s: escape(str(s), quote=True)
 
 
-def mark(text):
-    return (f'<span class="mark">{text}<svg viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true">'
-            '<path d="M5 18C120 5 285 4 395 12C280 10 130 13 5 18Z"/></svg></span>')
-
-
 def cmd(text, t):
-    return f'<div class="cmd"><code{' tabindex=0' if len(text) > 300 else ''}>{e(text)}</code><button type="button">{t["COPY"]}</button></div>'
+    return f'<div class="cmd"><code title="{e(text)}">{e(text)}</code><button type="button">{t["COPY"]}</button></div>'
 
 
 def add(source, names):
@@ -123,6 +123,21 @@ def singular(text):
     return re.sub(r"s\b", "", re.sub(r"oes\b", "ao", text))
 
 
+def mine(source, t):
+    """Extra class and badge for what I made myself."""
+    return (" mine", f'<p class="badge">{t["MINE"]}</p>') if source.split("/")[0].lower() == OWNER else ("", "")
+
+
+def plugin(p, lang, base):
+    t, p = TEXT[lang], tr(p, lang)
+    glow, badge = mine(p["source"], t)
+    text = plain(" ".join(("plugin", p["name"], p["title"], p["description"], p["example"], p["source"])))
+    where = t["PASTE_CLAUDE_ONE" if len(p["install"]) == 1 else "PASTE_CLAUDE"]
+    return (f'<article class="card{glow}" id="plugin-{p["name"]}" data-kind="plugin" data-source="{p["source"]}" data-text="{e(text + " " + singular(text))}">{pic(base, "plugin-" + p["name"])}'
+            f'<div class="name">{badge}<h3>{e(p["title"])}</h3></div><p class="desc">{e(p["description"])}</p><p class="note">{t["EXAMPLE"]}: {e(p["example"])}</p>'
+            f'<p class="where">{where}</p>{"".join(cmd(line, t) for line in p["install"])}{gh(p["source"])}</article>')
+
+
 def card(s, packs, lang, base):
     name, title, desc, example, source = (s[k] for k in ("name", "title", "description", "example", "source"))
     t = TEXT[lang]
@@ -136,24 +151,27 @@ def card(s, packs, lang, base):
         how = f'<p class="where">{t["PASTE"]}</p>{cmd(add(source, [name]), t)}'
     ex = "" if example == "/" + name else f'<p class="note">{t["EXAMPLE"]}: {e(example)}</p>'
     only = f'<p class="note">{t["TYPED"]}</p>' if s["manual"] else ""
-    return (f'<article class="card" id="{name}" data-source="{source}" data-text="{e(text + " " + singular(text))}">{pic(base, name)}<div class="name"><h3>{e(title)}</h3><p class="slash">/{name}</p></div>'
+    glow, badge = mine(source, t)
+    return (f'<article class="card{glow}" id="{name}" data-source="{source}" data-text="{e(text + " " + singular(text))}">{pic(base, name)}<div class="name">{badge}<h3>{e(title)}</h3><p class="slash">/{name}</p></div>'
             f'<p class="desc">{e(desc)}</p>{ex}{only}{how}{gh(source)}</article>')
 
 
-def page(packages, departments, skills, lang):
+def page(packages, departments, skills, plugins, lang):
     t, base = TEXT[lang], "" if lang == "pt" else "../"
     packs = {k: (i, p) for i, (k, p) in enumerate(((k, p) for k, p in packages.items() if "pack" in p), 1)}
-    authors = "".join(f'<option value="{src}">{src} ({n})</option>' for src, n in Counter(s["source"] for s in skills).most_common())
-    nav = '<a href="#resultados" aria-current="true">' + t["ALL"] + '</a><a href="#pacotes">' + t["PACKS_NAV"] + '</a>'
+    authors = "".join(f'<option value="{src}">{src} ({n})</option>' for src, n in Counter(s["source"] for s in skills + plugins).most_common())
+    nav = '<a href="#resultados" aria-current="true">' + t["ALL"] + '</a>' + (f'<a href="#plugins">Plugins</a>' if plugins else "") + '<a href="#pacotes">' + t["PACKS_NAV"] + '</a>'
     depts = ""
     for i, d in enumerate(departments, 1):
         shown = tr(d, lang)
         nav += f'<a href="#d{i}">{e(shown["name"])}</a>'
-        first, last = shown["title"].rsplit(" ", 1)
         cards = "".join(card(s, packs, lang, base) for s in skills if s["department"] == d["name"])
-        depts += (f'<section id="d{i}"><p class="pill">{t["DEPT"]} {i:02}/{len(departments):02}</p><h2>{e(first)} {mark(e(last))}</h2>'
+        depts += (f'<section id="d{i}"><h2>{e(shown["title"])}</h2>'
                   f'<p class="lead">{e(shown["lead"])}</p><div class="grid">{cards}</div></section>')
     count = len(departments)
+    many = f'{len(plugins)} plugin{"" if len(plugins) == 1 else "s"}'
+    extra = (f'<section id="plugins"><h2>{t["PLUGINS_H"]} plugins</h2><p class="lead">{t["PLUGINS_LEAD"]}</p>'
+             f'<div class="grid">{"".join(plugin(p, lang, base) for p in plugins)}</div></section>') if plugins else ""
     html = (ROOT / "site" / "template.html").read_text(encoding="utf-8")
     count = f'{t["NUMBERS"][count] if count < len(t["NUMBERS"]) else count} {t["DEPT_ONE" if count == 1 else "DEPT_MANY"]}'
     total = f'{len(packs)} {t["PACKS_WORD"]}'
@@ -161,9 +179,9 @@ def page(packages, departments, skills, lang):
         **{k: v for k, v in t.items() if isinstance(v, str)},
         "LANG": "pt-BR" if lang == "pt" else "en", "BASE": base, "SITE": SITE, "PATH": "/" if lang == "pt" else "/en/",
         "OTHER_HREF": "en/" if lang == "pt" else "../", "OTHER_CODE": "en" if lang == "pt" else "pt-BR", "OTHER_SHORT": "EN" if lang == "pt" else "PT",
-        "HERO": mark(t["HERO_WORD"]), "TOTAL": len(skills), "PACKED": sum(s["source"] in packs for s in skills), "NAV": nav, "AUTHORS": authors,
-        "DEPTS": depts, "REPO": REPO, "DEPTCOUNT": count,
-        "PACKMARK": mark(total), "PACKTOTAL": total, "PACKS": "".join(pack(p, i, skills, lang, base) for i, p in packs.values()),
+        "HERO": t["HERO_WORD"], "TOTAL": len(skills), "PLUGINCOUNT": many, "PLUGINS": extra, "PACKED": sum(s["source"] in packs for s in skills), "NAV": nav, "AUTHORS": authors,
+        "DEPTS": depts, "REPO": REPO, "DEPTLOW": count.lower(), "DEPTCOUNT": count.lower(),
+        "PACKMARK": total, "PACKTOTAL": total, "PACKS": "".join(pack(p, i, skills, lang, base) for i, p in packs.values()),
         "ALLCMD": "".join(cmd(line, t) for line in (f"git clone {REPO}.git", "cd agent-skills", "powershell -ExecutionPolicy Bypass -File .\\install.ps1")),
     }.items():
         html = html.replace("{{" + key + "}}", str(value))
@@ -171,16 +189,16 @@ def page(packages, departments, skills, lang):
     return html
 
 
-def site(packages, departments, skills):
+def site(packages, departments, skills, plugins):
     import sprites  # needs Pillow; sync.py only uses the functions above
     img = OUT / "img"
     shutil.rmtree(img, ignore_errors=True)
     img.mkdir(parents=True)
-    sprites.draw([s["name"] for s in skills], img)
+    sprites.draw([(s["name"], s["name"]) for s in skills] + [("plugin-" + p["name"], p["name"]) for p in plugins], img)
     shutil.copy(ROOT / "site" / "avatar.webp", img)
     for lang, folder in (("pt", OUT), ("en", OUT / "en")):
         folder.mkdir(exist_ok=True)
-        (folder / "index.html").write_text(page(packages, departments, skills, lang), encoding="utf-8", newline="\n")
+        (folder / "index.html").write_text(page(packages, departments, skills, plugins, lang), encoding="utf-8", newline="\n")
 
 
 def fill(name, blocks):
@@ -193,7 +211,7 @@ def fill(name, blocks):
     return path, text
 
 
-def docs(packages, departments, skills):
+def docs(packages, departments, skills, plugins):
     cell = lambda t: t if re.search(r"\]\(http", t) else " ".join(t.split()).replace("|", "\\|").replace("<", "&lt;")
     link = lambda s: f"[{s}](https://github.com/{s})"
     sections = list(dict.fromkeys([d["guide"] for d in departments] + [s["guide"] for s in skills]))
@@ -208,7 +226,9 @@ def docs(packages, departments, skills):
     sources = "| Package | What I use it for | Skills | Upstream license |\n| --- | --- | ---: | --- |\n" + "\n".join(
         f"| {link(k)} | {cell(p['use'])} | {count[k]} | {cell(p['license'])} |" for k, p in packages.items())
     guide = fill("GUIDE.md", {"index": "\n".join(index), "skills": "\n\n".join(tables)})
-    readme = fill("README.md", {"sources": sources})
+    table = "| Plugin | What it does | Install in Claude Code | License |\n| --- | --- | --- | --- |\n" + "\n".join(
+        f"| [{p['title']}](https://github.com/{p['source']}){' · made by me' if mine(p['source'], TEXT['en'])[0] else ''} | {cell(tr(p, 'en')['description'])} | {'<br>'.join(f'`{c}`' for c in p['install'])} | {p['license']} |" for p in plugins)
+    readme = fill("README.md", {"sources": sources, "plugins": table})
     for path, text in (guide, (readme[0], re.sub(r"all \d+ skills", f"all {len(skills)} skills", readme[1]))):
         path.write_text(text, encoding="utf-8", newline="\n")
 

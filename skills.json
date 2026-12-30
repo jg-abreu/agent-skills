@@ -31,6 +31,11 @@
     {"name": "Marketing", "title": "Marketing & Conteúdo", "lead": "Atrair gente, escrever bem e fazer a página converter.", "guide": "Marketing and content", "en": {"name": "Marketing", "title": "Marketing & Content", "lead": "Bring people in, write well and make the page convert."}},
     {"name": "Negócio", "title": "Negócio & Lançamento", "lead": "A ideia passa por votação, conta e teste antes de gastar dinheiro.", "guide": "Business planning", "en": {"name": "Business", "title": "Business & Launch", "lead": "Vote on the idea, run the numbers and test it before spending money."}}
   ],
+  "plugins": [
+    {"name": "devkit", "source": "jg-abreu/devkit", "title": "DevKit", "description": "Caixa de ferramentas de carreira pra devs no Brasil: currículo, LinkedIn, GitHub, posts, candidaturas e mensagens.", "example": "/devkit:curriculo adapta para esta vaga", "install": ["/plugin marketplace add jg-abreu/devkit", "/plugin install devkit@devkit"], "license": "MIT", "en": {"description": "A career toolbox for developers in Brazil: résumé, LinkedIn, GitHub, posts, applications and messages. It speaks Portuguese."}},
+    {"name": "ingles", "source": "jg-abreu/metodo-dos-poliglotas", "title": "Método dos Poliglotas", "description": "Professor de inglês pra brasileiros: recomenda o que assistir, conversa por texto ou voz e guarda o seu progresso.", "example": "Quero praticar inglês hoje", "install": ["/plugin marketplace add jg-abreu/metodo-dos-poliglotas", "/plugin install ingles@professor-ingles"], "license": "MIT", "en": {"description": "An English teacher for Brazilians: suggests what to watch, practises by text or voice and keeps your progress.", "example": "I want to practise English today"}},
+    {"name": "playwright", "source": "microsoft/playwright-mcp", "title": "Playwright", "description": "Deixa o Claude abrir sites, clicar, preencher formulários e tirar prints.", "example": "Abre o site e testa o formulário de contato", "install": ["/plugin install playwright@claude-plugins-official"], "license": "Apache 2.0", "en": {"description": "Lets Claude open sites, click, fill in forms and take screenshots.", "example": "Open the site and test the contact form"}}
+  ],
   "skills": [
     {
       "name": "grill-with-docs",
