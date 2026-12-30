@@ -144,16 +144,6 @@
       "prompt": "\"prototype the cart states\""
     },
     {
-      "name": "planning-with-files",
-      "source": "OthmanAdi/planning-with-files",
-      "department": "Planos",
-      "title": "Planning with Files",
-      "description": "Guarda o plano, as descobertas e o progresso em arquivos, pra não perder o fio.",
-      "example": "Planeja essa migração com arquivos",
-      "use": "Keeps the plan, findings and progress on disk during long work.",
-      "prompt": "plan this migration with files"
-    },
-    {
       "name": "last30days",
       "source": "mvanhorn/last30days-skill",
       "department": "Planos",
@@ -258,16 +248,6 @@
       "prompt": "write an E2E test for the checkout"
     },
     {
-      "name": "systematic-debugging",
-      "source": "obra/superpowers",
-      "department": "Código",
-      "title": "Systematic Debugging",
-      "description": "Investiga a causa do erro antes de propor qualquer correção.",
-      "example": "Esse teste quebrou, investiga antes de mexer",
-      "use": "Finds the cause of a bug or test failure before proposing a fix.",
-      "prompt": "this test broke, investigate before changing anything"
-    },
-    {
       "name": "playwright-cli",
       "source": "microsoft/playwright-cli",
       "department": "Código",
@@ -358,16 +338,6 @@
       "prompt": "design the cart endpoints"
     },
     {
-      "name": "backend-patterns",
-      "source": "affaan-m/ECC",
-      "department": "Back-end",
-      "title": "Backend Patterns",
-      "description": "Padrões de back-end pra Node.js, Express e rotas de API do Next.js.",
-      "example": "Revisa essa rota de API do Next.js",
-      "use": "Server-side patterns for Node.js, Express and Next.js API routes.",
-      "prompt": "review this Next.js API route"
-    },
-    {
       "name": "hexagonal-architecture",
       "source": "affaan-m/ECC",
       "department": "Back-end",
@@ -376,16 +346,6 @@
       "example": "Tira a regra de desconto de dentro do controller",
       "use": "Ports and Adapters in Java, Kotlin, TypeScript and Go, when domain logic is mixed with I/O.",
       "prompt": "move the discount rule out of the controller"
-    },
-    {
-      "name": "error-handling",
-      "source": "affaan-m/ECC",
-      "department": "Back-end",
-      "title": "Error Handling",
-      "description": "Tipos de erro, novas tentativas e mensagens claras em TypeScript, Python e Go.",
-      "example": "Cria os tipos de erro do checkout",
-      "use": "Typed errors, retries, circuit breakers and user-facing messages in TypeScript, Python and Go.",
-      "prompt": "design the error types for the checkout"
     },
     {
       "name": "postgres-patterns",
@@ -510,16 +470,6 @@
       "prompt": "check whether the API is ready for production"
     },
     {
-      "name": "deploy-to-vercel",
-      "source": "vercel-labs/agent-skills",
-      "department": "Revisão",
-      "title": "Deploy to Vercel",
-      "description": "Publica o projeto na Vercel e devolve o link.",
-      "example": "Publica e me passa o link",
-      "use": "Deploys a project to Vercel and returns the link.",
-      "prompt": "deploy this and give me the link"
-    },
-    {
       "name": "setup-matt-pocock-skills",
       "source": "mattpocock/skills",
       "department": "Agentes",
@@ -629,36 +579,6 @@
       "prompt": "build an MCP server for the library API"
     },
     {
-      "name": "agent-browser",
-      "source": "vercel-labs/agent-browser",
-      "department": "Agentes",
-      "title": "Agent Browser",
-      "description": "Navega, clica, preenche formulário e tira print de sites pelo terminal.",
-      "example": "Entra no site e tira um print do menu",
-      "use": "Browses sites, clicks, fills forms and takes screenshots from the terminal.",
-      "prompt": "open the site and screenshot the menu"
-    },
-    {
-      "name": "n8n-workflow-patterns",
-      "source": "czlonkowski/n8n-skills",
-      "department": "Agentes",
-      "title": "n8n Workflows",
-      "description": "Modelos de fluxo pro n8n: webhook, API, banco, IA e tarefa agendada.",
-      "example": "Monta um fluxo que recebe o formulário",
-      "use": "n8n workflow patterns: webhooks, APIs, databases, AI and schedules.",
-      "prompt": "build a workflow that receives the form"
-    },
-    {
-      "name": "n8n-agents",
-      "source": "czlonkowski/n8n-skills",
-      "department": "Agentes",
-      "title": "n8n Agents",
-      "description": "Desenha agentes de IA no n8n, com ferramentas e memória.",
-      "example": "Cria um agente no n8n que responde dúvidas",
-      "use": "Designs AI agents in n8n, with tools and memory.",
-      "prompt": "create an n8n agent that answers questions"
-    },
-    {
       "name": "prompt-master",
       "source": "nidhinjs/prompt-master",
       "department": "Agentes",
@@ -667,56 +587,6 @@
       "example": "Melhora esse prompt pro Midjourney",
       "use": "Writes or improves a prompt for a specific AI tool.",
       "prompt": "improve this prompt for Midjourney"
-    },
-    {
-      "name": "frontend-design",
-      "source": "anthropics/skills",
-      "department": "Telas",
-      "title": "Frontend Design",
-      "description": "Escolhe um visual que não parece template.",
-      "example": "Desenha a home seguindo o docs/theme.md",
-      "use": "Picks a visual direction (type, colour, layout) that doesn't look like a template. In a project with its own theme, name the theme file in the request.",
-      "prompt": "\"design the home page following docs/theme.md\""
-    },
-    {
-      "name": "theme-factory",
-      "source": "anthropics/skills",
-      "department": "Telas",
-      "title": "Theme Factory",
-      "description": "Aplica um de 10 temas prontos em slide, documento ou página.",
-      "example": "Aplica um tema nessa apresentação",
-      "use": "Applies one of 10 preset themes, or a new one, to slides, docs or landing pages. Not for projects that already have a theme.",
-      "prompt": "\"apply a theme to this deck\""
-    },
-    {
-      "name": "web-artifacts-builder",
-      "source": "anthropics/skills",
-      "department": "Telas",
-      "title": "Web Artifacts Builder",
-      "description": "Monta artifacts maiores no Claude, com React e Tailwind.",
-      "example": "Cria um artifact pra controlar gastos",
-      "use": "Builds larger claude.ai artifacts with React, Tailwind and shadcn/ui.",
-      "prompt": "\"build a budget tracker artifact\""
-    },
-    {
-      "name": "webapp-testing",
-      "source": "anthropics/skills",
-      "department": "Telas",
-      "title": "Webapp Testing",
-      "description": "Abre o seu app local, clica, tira print e lê os erros.",
-      "example": "Abre o localhost:3000 e testa o checkout",
-      "use": "Drives a local app with Playwright: clicks, screenshots, browser logs.",
-      "prompt": "\"open localhost:3000 and test the checkout\""
-    },
-    {
-      "name": "web-design-guidelines",
-      "source": "vercel-labs/agent-skills",
-      "department": "Telas",
-      "title": "Web Design Guidelines",
-      "description": "Revisa a interface pelas regras da Vercel e aponta arquivo e linha.",
-      "example": "/web-design-guidelines src/components/Header.tsx",
-      "use": "Reviews UI code against Vercel's Web Interface Guidelines (focus, forms, touch, typography, i18n, hover) and lists findings as `file:line`. Reads code only; changes nothing.",
-      "prompt": "`/web-design-guidelines src/components/Header.tsx`"
     },
     {
       "name": "vercel-react-best-practices",
@@ -779,16 +649,6 @@
       "prompt": "`/improve-animations review src/components/Menu.tsx`"
     },
     {
-      "name": "react-patterns",
-      "source": "affaan-m/ECC",
-      "department": "Telas",
-      "title": "React Patterns",
-      "description": "Hooks, componentes de servidor e cliente, formulários e busca de dados.",
-      "example": "Revisa os hooks desse componente",
-      "use": "React 18 and 19: hooks, server and client components, Suspense, forms and data fetching.",
-      "prompt": "review the hooks in this component"
-    },
-    {
       "name": "typescript-patterns",
       "source": "affaan-m/ECC",
       "department": "Telas",
@@ -797,16 +657,6 @@
       "example": "Tira os any desse arquivo",
       "use": "Strict TypeScript: type design, narrowing, generics, async code and module boundaries.",
       "prompt": "remove the any types from this file"
-    },
-    {
-      "name": "nextjs-turbopack",
-      "source": "affaan-m/ECC",
-      "department": "Telas",
-      "title": "Next.js Turbopack",
-      "description": "Deixa o Next.js 16 mais rápido no desenvolvimento e explica o Turbopack.",
-      "example": "O servidor de desenvolvimento demora pra subir",
-      "use": "Next.js 16+ and Turbopack: slow dev startup, hot reload and bundler choices.",
-      "prompt": "the dev server takes too long to start"
     },
     {
       "name": "canvas-design",
@@ -837,16 +687,6 @@
       "example": "Sugere um visual pra um app de estudos",
       "use": "Suggests styles, palettes and fonts for the kind of product you are building.",
       "prompt": "suggest a look for a study app"
-    },
-    {
-      "name": "design-critique",
-      "source": "anthropics/knowledge-work-plugins",
-      "department": "Telas",
-      "title": "Design Critique",
-      "description": "Dá um retorno organizado sobre uso, hierarquia e consistência da tela.",
-      "example": "O que você acha dessa tela?",
-      "use": "Structured feedback on usability, hierarchy and consistency.",
-      "prompt": "what do you think of this screen?"
     },
     {
       "name": "frontend-slides",
@@ -988,16 +828,6 @@
       "prompt": "why does nobody fill in this form?"
     },
     {
-      "name": "offers",
-      "source": "coreyhaines31/marketingskills",
-      "department": "Marketing",
-      "title": "Offers",
-      "description": "Melhora a oferta: o que incluir, garantia, bônus e parcelamento.",
-      "example": "Melhora a oferta do meu site pra restaurantes",
-      "use": "Improves the offer: contents, guarantee, bonuses and payment plans.",
-      "prompt": "improve my website offer for restaurants"
-    },
-    {
       "name": "ads",
       "source": "coreyhaines31/marketingskills",
       "department": "Marketing",
@@ -1046,16 +876,6 @@
       "example": "Essa escassez é honesta?",
       "use": "How people decide to buy, and which tactics are honest.",
       "prompt": "is this scarcity honest?"
-    },
-    {
-      "name": "call-prep",
-      "source": "anthropics/knowledge-work-plugins",
-      "department": "Marketing",
-      "title": "Call Prep",
-      "description": "Prepara você pra uma reunião: quem vai, o histórico e o que perguntar.",
-      "example": "Me prepara pra reunião com o dono da padaria",
-      "use": "Pre-call brief: attendees, history and questions to ask.",
-      "prompt": "prep me for the meeting with the bakery owner"
     },
     {
       "name": "founder-board",
