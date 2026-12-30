@@ -4,9 +4,13 @@
 
 When I set up a new Windows machine, I want the skills I use in Claude Code and Codex back in one place. I keep my selection here with a PowerShell installer and a guide to when I use each skill.
 
+**Live:** https://skills.joaoabreu.dev · **Stack:** PowerShell · Python · Cloudflare
+
 [Open the site](https://skills.joaoabreu.dev/en/) · [Browse the skills guide](GUIDE.md) · [View the installer](install.ps1)
 
-## Usage examples
+## What it does
+
+### Usage examples
 
 Suppose an enrollment test passes locally but fails in CI. Here is how I would work through it:
 
@@ -18,21 +22,7 @@ Suppose an enrollment test passes locally but fails in CI. Here is how I would w
 
 [Explore all 92 skills and example prompts →](GUIDE.md)
 
-## Install on Windows
-
-You need PowerShell 5.1 or later, Git, and Node.js 18 or later with npm. Some individual tools have extra requirements: Python 3.8+ for the founder tools, `jq` for the web audit helper, and Bun (or `npx`, which fetches it) plus optionally `yt-dlp` for the YouTube transcript tool.
-
-```powershell
-git clone https://github.com/jg-abreu/agent-skills.git
-cd agent-skills
-powershell -ExecutionPolicy Bypass -File .\install.ps1
-```
-
-The script calls the [skills CLI](https://skills.sh/) once per source, installs the selected names at user level in `~/.agents/skills`, and links them into `~/.claude/skills`. It prints a per-package summary and exits with code 1 if a package fails.
-
-Running it again reinstalls those names from upstream. The list fixes which skills to fetch, while their contents can change between runs. Review a skill’s `SKILL.md` and bundled scripts before installing it.
-
-## Sources
+### Sources
 
 <!-- sources:start -->
 | Package | What I use it for | Skills | Upstream license |
@@ -58,7 +48,7 @@ Running it again reinstalls those names from upstream. The list fixes which skil
 | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Designing and auditing front ends | 1 | Apache 2.0 |
 <!-- sources:end -->
 
-## Plugins
+### Plugins
 
 A skill teaches Claude one task. A plugin is a package that can bring several skills and tools together.
 
@@ -70,7 +60,21 @@ A skill teaches Claude one task. A plugin is a package that can bring several sk
 | [Playwright](https://github.com/microsoft/playwright-mcp) | Lets Claude open sites, click, fill in forms and take screenshots. | `/plugin install playwright@claude-plugins-official` | Apache 2.0 |
 <!-- plugins:end -->
 
-## Change the list
+## Run it
+
+You need PowerShell 5.1 or later, Git, and Node.js 18 or later with npm. Some individual tools have extra requirements: Python 3.8+ for the founder tools, `jq` for the web audit helper, and Bun (or `npx`, which fetches it) plus optionally `yt-dlp` for the YouTube transcript tool.
+
+```powershell
+git clone https://github.com/jg-abreu/agent-skills.git
+cd agent-skills
+powershell -ExecutionPolicy Bypass -File .\install.ps1
+```
+
+The script calls the [skills CLI](https://skills.sh/) once per source, installs the selected names at user level in `~/.agents/skills`, and links them into `~/.claude/skills`. It prints a per-package summary and exits with code 1 if a package fails.
+
+Running it again reinstalls those names from upstream. The list fixes which skills to fetch, while their contents can change between runs. Review a skill’s `SKILL.md` and bundled scripts before installing it.
+
+## How it is built
 
 The list lives in [skills.json](skills.json). The installer reads it, and every push to `main` rebuilds the [site](https://skills.joaoabreu.dev), the guide and the table above. Cloudflare builds and hosts the site.
 
@@ -82,6 +86,21 @@ On my machine, a Claude Code `SessionStart` hook runs [site/sync.py](site/sync.p
 
 If a name doesn't exist in its source, the build fails and the published site stays as it was. To preview locally, run `pip install pillow`, then `python site/build.py`, and open `docs/index.html`.
 
+## Tests
+
+There is no test suite. `site/build.py` checks [skills.json](skills.json) before it writes anything, and stops with a message when:
+
+- a name or a source is invalid;
+- a skill is listed twice;
+- a skill doesn't exist in its source;
+- a skill uses a department that isn't in the list;
+- a plugin has an invalid name or source.
+
+GitHub Actions runs the build on every pull request and on every push to `main`.
+
 ## License
 
 The installer and documentation are under the [MIT License](LICENSE). Each third-party skill is distributed by its author under its upstream terms.
+
+---
+[João Abreu](https://joaoabreu.dev) · Back-end · Java · Spring Boot
