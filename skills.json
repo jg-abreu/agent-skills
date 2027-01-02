@@ -18,7 +18,8 @@
     {"source": "mvanhorn/last30days-skill", "use": "Researching what is recent", "license": "MIT"},
     {"source": "nextlevelbuilder/ui-ux-pro-max-skill", "use": "Choosing styles, palettes and type", "license": "MIT"},
     {"source": "zarazhangrui/frontend-slides", "use": "HTML presentations", "license": "MIT"},
-    {"source": "pbakaus/impeccable", "use": "Designing and auditing front ends", "license": "Apache 2.0"}
+    {"source": "pbakaus/impeccable", "use": "Designing and auditing front ends", "license": "Apache 2.0"},
+    {"source": "social-media-skills/skills", "use": "Reading social media numbers and writing stories", "license": "MIT"}
   ],
   "departments": [
     {"name": "Planos", "title": "Planejamento & Escopo", "lead": "Da ideia solta até a lista de tarefas pronta pra começar.", "guide": "Engineering and project work", "en": {"name": "Plans", "title": "Planning & Scope", "lead": "From a loose idea to a task list you can start on."}},
@@ -876,6 +877,26 @@
       "example": "Essa escassez é honesta?",
       "use": "How people decide to buy, and which tactics are honest.",
       "prompt": "is this scarcity honest?"
+    },
+    {
+      "name": "analytics-and-reporting",
+      "source": "social-media-skills/skills",
+      "department": "Marketing",
+      "title": "Analytics & Reporting",
+      "description": "Lê os números das redes e termina em três ações pra próxima semana.",
+      "example": "Revisa os números dos meus posts dessa semana",
+      "use": "Reads social media numbers and ends with three next actions.",
+      "prompt": "review this week's post numbers"
+    },
+    {
+      "name": "story-writer",
+      "source": "social-media-skills/skills",
+      "department": "Marketing",
+      "title": "Story Writer",
+      "description": "Escreve sequências de stories, com enquete, pergunta ou link.",
+      "example": "Faz uma sequência de stories sobre esse projeto",
+      "use": "Writes Instagram and Facebook story sequences, with the sticker to use.",
+      "prompt": "write a story sequence about this project"
     },
     {
       "name": "founder-board",
