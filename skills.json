@@ -986,6 +986,10 @@
       "example": "Junta piloto, preços e custos num plano só",
       "use": "Compiles everything into one business plan with a verdict computed from the numbers.",
       "prompt": "Compile the pilot results, pricing and costs into a plan I can share with a partner."
+    },
+    {
+      "name": "social-post-polish",
+      "source": "AndresCalvet/social-post-polish"
     }
   ]
 }
