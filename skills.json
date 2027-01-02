@@ -18,7 +18,8 @@
     {"source": "mvanhorn/last30days-skill", "use": "Researching what is recent", "license": "MIT"},
     {"source": "nextlevelbuilder/ui-ux-pro-max-skill", "use": "Choosing styles, palettes and type", "license": "MIT"},
     {"source": "zarazhangrui/frontend-slides", "use": "HTML presentations", "license": "MIT"},
-    {"source": "pbakaus/impeccable", "use": "Designing and auditing front ends", "license": "Apache 2.0"}
+    {"source": "pbakaus/impeccable", "use": "Designing and auditing front ends", "license": "Apache 2.0"},
+    {"source": "social-media-skills/skills", "use": "Planning, writing and measuring LinkedIn and Instagram posts", "license": "MIT"}
   ],
   "departments": [
     {"name": "Planos", "title": "Planejamento & Escopo", "lead": "Da ideia solta até a lista de tarefas pronta pra começar.", "guide": "Engineering and project work", "en": {"name": "Plans", "title": "Planning & Scope", "lead": "From a loose idea to a task list you can start on."}},
@@ -876,6 +877,146 @@
       "example": "Essa escassez é honesta?",
       "use": "How people decide to buy, and which tactics are honest.",
       "prompt": "is this scarcity honest?"
+    },
+    {
+      "name": "analytics-and-reporting",
+      "source": "social-media-skills/skills",
+      "department": "Marketing",
+      "title": "Analytics & Reporting",
+      "description": "Lê os números das redes e termina em três ações pra próxima semana.",
+      "example": "Revisa os números dos meus posts dessa semana",
+      "use": "Reads social media numbers and ends with three next actions.",
+      "prompt": "review this week's post numbers"
+    },
+    {
+      "name": "story-writer",
+      "source": "social-media-skills/skills",
+      "department": "Marketing",
+      "title": "Story Writer",
+      "description": "Escreve sequências de stories, com enquete, pergunta ou link.",
+      "example": "Faz uma sequência de stories sobre esse projeto",
+      "use": "Writes Instagram and Facebook story sequences, with the sticker to use.",
+      "prompt": "write a story sequence about this project"
+    },
+    {
+      "name": "idea-generation-and-ideation",
+      "source": "social-media-skills/skills",
+      "department": "Marketing",
+      "title": "Idea Generation",
+      "description": "Junta ideias de post a partir de dúvidas e conversas reais e dá nota pra cada uma.",
+      "example": "Tira ideias de post das dúvidas que recebi essa semana",
+      "use": "Builds a scored bank of post ideas from real audience signals.",
+      "prompt": "find post ideas in this week's comments"
+    },
+    {
+      "name": "batch-content-plan",
+      "source": "social-media-skills/skills",
+      "department": "Marketing",
+      "title": "Batch Content Plan",
+      "description": "Planeja a semana de posts de uma vez, com um resumo pra cada um.",
+      "example": "Planeja os posts da semana que vem",
+      "use": "Plans a batch of posts at once, with a brief for each one.",
+      "prompt": "plan next week's posts"
+    },
+    {
+      "name": "viral-reverse-engineering",
+      "source": "social-media-skills/skills",
+      "department": "Marketing",
+      "title": "Viral Reverse Engineering",
+      "description": "Explica por que um post deu certo e o que dá pra aprender sem copiar.",
+      "example": "Por que esse vídeo deu tão certo?",
+      "use": "Breaks down why a post worked and what to reuse without copying it.",
+      "prompt": "why did this video do so well?"
+    },
+    {
+      "name": "instagram-growth",
+      "source": "social-media-skills/skills",
+      "department": "Marketing",
+      "title": "Instagram Growth",
+      "description": "Acha onde a conta do Instagram travou e o que mudar.",
+      "example": "Meu Instagram parou de crescer, o que eu mudo?",
+      "use": "Finds where an Instagram account is stuck and what to change.",
+      "prompt": "why isn't my Instagram growing?"
+    },
+    {
+      "name": "linkedin-growth",
+      "source": "social-media-skills/skills",
+      "department": "Marketing",
+      "title": "LinkedIn Growth",
+      "description": "Monta o ritmo de posts e comentários pro perfil do LinkedIn crescer.",
+      "example": "Como faço meu LinkedIn crescer?",
+      "use": "Plans the posting and commenting habits that grow a LinkedIn profile.",
+      "prompt": "help me grow my LinkedIn profile"
+    },
+    {
+      "name": "hook-writer",
+      "source": "social-media-skills/skills",
+      "department": "Marketing",
+      "title": "Hook Writer",
+      "description": "Escreve várias aberturas pra um post e dá nota pra cada uma.",
+      "example": "Me dá ganchos pra esse post",
+      "use": "Writes and scores several opening lines for a post.",
+      "prompt": "write hooks for this post"
+    },
+    {
+      "name": "linkedin-post-writer",
+      "source": "social-media-skills/skills",
+      "department": "Marketing",
+      "title": "LinkedIn Post Writer",
+      "description": "Escreve posts do LinkedIn que dá pra ler bem no celular.",
+      "example": "Escreve um post pro LinkedIn sobre o que aprendi nesse projeto",
+      "use": "Writes LinkedIn posts that read well on a phone.",
+      "prompt": "write a LinkedIn post about what I learned here"
+    },
+    {
+      "name": "caption-writer",
+      "source": "social-media-skills/skills",
+      "department": "Marketing",
+      "title": "Caption Writer",
+      "description": "Escreve a legenda do post, com uma primeira linha forte e uma chamada só.",
+      "example": "Escreve a legenda desse post",
+      "use": "Writes captions with a strong first line and one call to action.",
+      "prompt": "write a caption for this post"
+    },
+    {
+      "name": "reels-script",
+      "source": "social-media-skills/skills",
+      "department": "Marketing",
+      "title": "Reels Script",
+      "description": "Escreve roteiros de Reels que funcionam até sem som.",
+      "example": "Faz o roteiro de um Reels sobre esse projeto",
+      "use": "Writes Reels scripts that work even on mute.",
+      "prompt": "write a Reels script about this project"
+    },
+    {
+      "name": "voice-builder",
+      "source": "social-media-skills/skills",
+      "department": "Marketing",
+      "title": "Voice Builder",
+      "description": "Lê textos seus e cria um guia do seu jeito de escrever.",
+      "example": "Cria um guia da minha voz com esses textos",
+      "use": "Turns samples of your writing into a voice guide.",
+      "prompt": "build a voice guide from these posts"
+    },
+    {
+      "name": "carousel-writer",
+      "source": "social-media-skills/skills",
+      "department": "Marketing",
+      "title": "Carousel Writer",
+      "description": "Escreve o texto do carrossel, uma ideia por página.",
+      "example": "Transforma esse post num carrossel",
+      "use": "Writes carousel copy, one idea per slide.",
+      "prompt": "turn this post into a carousel"
+    },
+    {
+      "name": "talking-head-and-piece-to-camera",
+      "source": "social-media-skills/skills",
+      "department": "Marketing",
+      "title": "Talking Head",
+      "description": "Ajuda a gravar vídeo falando pra câmera: luz, som, energia e tomadas.",
+      "example": "Me ajuda a gravar 4 vídeos hoje à tarde",
+      "use": "Guides filming yourself on camera: light, sound, energy and takes.",
+      "prompt": "help me film four videos this afternoon"
     },
     {
       "name": "founder-board",
