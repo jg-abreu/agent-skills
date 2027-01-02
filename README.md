@@ -20,7 +20,7 @@ Suppose an enrollment test passes locally but fails in CI. Here is how I would w
 | Capture the expected behavior | `tdd` | Use tdd to write a failing test for this case: when a student cancels, only the first person on the waitlist should get the seat. |
 | Prepare the change for review | `pr` | Use pr to draft a pull request description from this branch. Explain what caused the failure, what changed, and how I tested it. |
 
-[Explore all 92 skills and example prompts →](GUIDE.md)
+[Explore all 93 skills and example prompts →](GUIDE.md)
 
 ### Sources
 
@@ -46,6 +46,7 @@ Suppose an enrollment test passes locally but fails in CI. Here is how I would w
 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Choosing styles, palettes and type | 1 | MIT |
 | [zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-slides) | HTML presentations | 1 | MIT |
 | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Designing and auditing front ends | 1 | Apache 2.0 |
+| [AndresCalvet/social-post-polish](https://github.com/AndresCalvet/social-post-polish) |  | 1 | See the source |
 <!-- sources:end -->
 
 ### Plugins

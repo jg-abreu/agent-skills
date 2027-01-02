@@ -9,6 +9,7 @@ Each entry includes a task, an example prompt and the original source. In Codex,
 - [Writing and documentation](#writing-and-documentation) (6)
 - [Marketing and content](#marketing-and-content) (7)
 - [Business planning](#business-planning) (11)
+- [Other skills](#other-skills) (1)
 - [Skill discovery](#skill-discovery) (2)
 - [Reading sources](#reading-sources) (1)
 <!-- index:end -->
@@ -144,6 +145,12 @@ Each entry includes a task, an example prompt and the original source. In Codex,
 | `founder-ops` | Suppliers, staffing, opening and closing routines, permits and a risk register. | Plan booking, tutor scheduling and cancellations for the first week. | [jakeschincariol/founder-skill](https://github.com/jakeschincariol/founder-skill) |
 | `founder-launch` | A cheap real-world test first, then a dated launch plan and the first 30 days. | Design a paid pilot for one calculus group before I rent a classroom. | [jakeschincariol/founder-skill](https://github.com/jakeschincariol/founder-skill) |
 | `founder-plan` | Compiles everything into one business plan with a verdict computed from the numbers. | Compile the pilot results, pricing and costs into a plan I can share with a partner. | [jakeschincariol/founder-skill](https://github.com/jakeschincariol/founder-skill) |
+
+## Other skills
+
+| Skill | When to use it | Example prompt | Source |
+| --- | --- | --- | --- |
+| `social-post-polish` | Design, lay out, fix, adapt and review social media graphics, with text in English or other languages. | `/social-post-polish` | [AndresCalvet/social-post-polish](https://github.com/AndresCalvet/social-post-polish) |
 
 ## Skill discovery
 
